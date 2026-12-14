@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T13:35:19+00:00",
+  "title": "Design System: BIHZ Times",
+  "extensions": {
+    "colorMeta": {
+      "ink-black": {
+        "role": "primary",
+        "displayName": "Ink Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#FFFFFF"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#000000"
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#4D4D4D",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#B3B3B3"
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#8C8C8C",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#737373"
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#757575",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#8C8C8C"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D4D4D4",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#333333"
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#F2F2F2",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ],
+        "screenModeValue": "#FFFFFF14"
+      },
+      "screen": {
+        "role": "neutral",
+        "displayName": "Screen",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "screen-raised": {
+        "role": "neutral",
+        "displayName": "Screen Raised",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "screen-popover": {
+        "role": "neutral",
+        "displayName": "Screen Popover",
+        "canonical": "#1F1F1F",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "screen-rule": {
+        "role": "neutral",
+        "displayName": "Screen Rule",
+        "canonical": "#333333",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "silver": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "canonical": "#B3B3B3",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "projector": {
+        "role": "primary",
+        "displayName": "Projector",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#333333",
+          "#4D4D4D",
+          "#737373",
+          "#8C8C8C",
+          "#B3B3B3",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "bihz-blue": {
+        "role": "secondary",
+        "displayName": "BIHZ Blue (stand-in until the official school blue is confirmed)",
+        "canonical": "#1E4BA6",
+        "tonalRamp": [
+          "#0F1E40",
+          "#16306B",
+          "#1E4BA6",
+          "#3D66BF",
+          "#6A8DD6",
+          "#8DB0F5",
+          "#C2D3F7",
+          "#E9EEF8"
+        ],
+        "screenModeValue": "#8DB0F5"
+      },
+      "bihz-blue-on-dark": {
+        "role": "secondary",
+        "displayName": "BIHZ Blue on Dark",
+        "canonical": "#8DB0F5",
+        "tonalRamp": [
+          "#0F1E40",
+          "#16306B",
+          "#1E4BA6",
+          "#3D66BF",
+          "#6A8DD6",
+          "#8DB0F5",
+          "#C2D3F7",
+          "#E9EEF8"
+        ]
+      },
+      "bihz-wash": {
+        "role": "secondary",
+        "displayName": "BIHZ Wash",
+        "canonical": "#E9EEF8",
+        "tonalRamp": [
+          "#0F1E40",
+          "#16306B",
+          "#1E4BA6",
+          "#3D66BF",
+          "#6A8DD6",
+          "#8DB0F5",
+          "#C2D3F7",
+          "#E9EEF8"
+        ],
+        "screenModeValue": "#0F1E40"
+      },
+      "bihz-wash-on-dark": {
+        "role": "secondary",
+        "displayName": "BIHZ Wash on Dark",
+        "canonical": "#0F1E40",
+        "tonalRamp": [
+          "#0F1E40",
+          "#16306B",
+          "#1E4BA6",
+          "#3D66BF",
+          "#6A8DD6",
+          "#8DB0F5",
+          "#C2D3F7",
+          "#E9EEF8"
+        ]
+      },
+      "safelight": {
+        "role": "tertiary",
+        "displayName": "Safelight",
+        "canonical": "#B3121F",
+        "tonalRamp": [
+          "#3A0E0B",
+          "#6E0F15",
+          "#B3121F",
+          "#D6352F",
+          "#F05446",
+          "#FF6B5E",
+          "#F9B8B2",
+          "#FBEAEA"
+        ],
+        "screenModeValue": "#FF6B5E"
+      },
+      "safelight-on-dark": {
+        "role": "tertiary",
+        "displayName": "Safelight on Dark",
+        "canonical": "#FF6B5E",
+        "tonalRamp": [
+          "#3A0E0B",
+          "#6E0F15",
+          "#B3121F",
+          "#D6352F",
+          "#F05446",
+          "#FF6B5E",
+          "#F9B8B2",
+          "#FBEAEA"
+        ]
+      },
+      "safelight-wash": {
+        "role": "tertiary",
+        "displayName": "Safelight Wash",
+        "canonical": "#FBEAEA",
+        "tonalRamp": [
+          "#3A0E0B",
+          "#6E0F15",
+          "#B3121F",
+          "#D6352F",
+          "#F05446",
+          "#FF6B5E",
+          "#F9B8B2",
+          "#FBEAEA"
+        ],
+        "screenModeValue": "#3A0E0B"
+      },
+      "safelight-wash-on-dark": {
+        "role": "tertiary",
+        "displayName": "Safelight Wash on Dark",
+        "canonical": "#3A0E0B",
+        "tonalRamp": [
+          "#3A0E0B",
+          "#6E0F15",
+          "#B3121F",
+          "#D6352F",
+          "#F05446",
+          "#FF6B5E",
+          "#F9B8B2",
+          "#FBEAEA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline-xl": {
+        "displayName": "Headline XL",
+        "purpose": "The lead story only, one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Standard stories and page titles."
+      },
+      "headline-sm": {
+        "displayName": "Headline SM",
+        "purpose": "Briefs, rail items, notice titles, schedule captions."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "A section name inside a page, sentence case."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "The one sentence under a headline; secondary colour."
+      },
+      "article": {
+        "displayName": "Article",
+        "purpose": "Running story text at a 68ch measure."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface and supporting text; 17px Astryx base, 1.25 ratio."
+      },
+      "byline": {
+        "displayName": "Byline",
+        "purpose": "Credited names in all-small-caps."
+      },
+      "dateline": {
+        "displayName": "Dateline",
+        "purpose": "Dates, lengths and the folio line; secondary colour."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Italic, secondary: what is shown, then the credit."
+      },
+      "timecode": {
+        "displayName": "Timecode",
+        "purpose": "Courier Prime 700, tabular: runtimes, reels, 24-hour times."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-low",
+        "value": "0 1px 2px light-dark(#00000014, #00000066)",
+        "purpose": "Popovers, menus and dialogs only."
+      },
+      {
+        "name": "shadow-med",
+        "value": "0 6px 18px -6px light-dark(#00000029, #000000A6)",
+        "purpose": "Larger floating layer of the same family."
+      },
+      {
+        "name": "keyline",
+        "value": "inset 0 0 0 1px var(--color-border)",
+        "purpose": "Card, ear and film-gate keyline; a border drawn as an inset, not a lift."
+      },
+      {
+        "name": "ink-keyline",
+        "value": "inset 0 0 0 1px var(--color-text-primary)",
+        "purpose": "Secondary button and neutral badge outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "theme-motion",
+        "value": "tempo 0.9, character crisp",
+        "purpose": "Projector tempo: quick out, no bounce, no overshoot."
+      },
+      {
+        "name": "duration-fast",
+        "value": "var(--duration-fast)",
+        "purpose": "Hover and press feedback on controls."
+      },
+      {
+        "name": "duration-medium",
+        "value": "var(--duration-medium)",
+        "purpose": "Menus, popovers and dialogs opening."
+      },
+      {
+        "name": "reel-advance",
+        "value": "steps(1) 120ms",
+        "purpose": "A film list moves one frame at a time."
+      },
+      {
+        "name": "ticker-crawl",
+        "value": "linear, 60s per pass (70s on BIHZ TV), infinite",
+        "purpose": "The TV ticker; pauses on hover, focus and Pause; none under reduced motion."
+      },
+      {
+        "name": "tv-slide-hold",
+        "value": "12s, hard cut",
+        "purpose": "BIHZ TV slide rotation; loop under two minutes."
+      },
+      {
+        "name": "page",
+        "value": "none",
+        "purpose": "Page loads, section entrances and scrolling are still."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 760px"
+      },
+      {
+        "name": "tablet",
+        "value": "761px to 900px"
+      },
+      {
+        "name": "stack",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "laptop",
+        "value": "901px to 1099px"
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 1100px"
+      },
+      {
+        "name": "page-max",
+        "value": "1440px"
+      },
+      {
+        "name": "tv",
+        "value": "1920 x 1080 fixed canvas, 96px safe margins"
+      }
+    ],
+    "rules": [
+      {
+        "name": "hairline",
+        "value": "1px solid var(--color-border)"
+      },
+      {
+        "name": "strong",
+        "value": "1px solid var(--color-text-primary)"
+      },
+      {
+        "name": "heavy",
+        "value": "var(--bihz-rule-heavy) = 3px"
+      },
+      {
+        "name": "double",
+        "value": "var(--bihz-rule-double) = 5px double var(--color-text-primary)"
+      },
+      {
+        "name": "sprocket",
+        "value": "SprocketRule strip 18px / perforation 8px, 20px pitch, 11x8 hole, rx 1.6"
+      }
+    ],
+    "focus": {
+      "color": "var(--color-text-primary)",
+      "width": "2px",
+      "offset": "3px"
+    },
+    "measure": "68ch",
+    "modes": {
+      "light": "Paper",
+      "dark": "Screen"
+    },
+    "system": "Astryx @astryxdesign/core 0.7.24, theme bihz extending @astryxdesign/theme-neutral; brand components in StyleX"
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink, typeset, square. Verb-and-object label.",
+      "html": "<button class=\"ds-btn-primary\">Send pitch</button>",
+      "css": ".ds-btn-primary{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;font-weight:600;letter-spacing:0.005em;font-size:17px;background:#000;color:#fff;border:0;border-radius:0;padding:8px 16px;cursor:pointer;transition:background 0.12s} .ds-btn-primary:hover{background:#262626} .ds-btn-primary:active{background:#4D4D4D} .ds-btn-primary:focus-visible{outline:2px solid #000;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Transparent with a 1px ink keyline drawn as an inset shadow.",
+      "html": "<button class=\"ds-btn-secondary\">Search stories</button>",
+      "css": ".ds-btn-secondary{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;font-weight:600;letter-spacing:0.005em;font-size:17px;background:transparent;color:#000;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #000;padding:8px 16px;cursor:pointer} .ds-btn-secondary:hover{background:#0000000D} .ds-btn-secondary:active{background:#0000001A} .ds-btn-secondary:focus-visible{outline:2px solid #000;outline-offset:3px}"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge-live",
+      "description": "Square, sentence case: neutral keyline, live in safelight, school in BIHZ blue.",
+      "html": "<span class=\"ds-badge\">Film</span> <span class=\"ds-badge ds-badge-live\">Live</span> <span class=\"ds-badge ds-badge-school\">School</span>",
+      "css": ".ds-badge{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;font-weight:600;font-size:13px;display:inline-block;padding:2px 8px;border-radius:0;color:#000;box-shadow:inset 0 0 0 1px #000} .ds-badge-live{background:#B3121F;color:#fff;box-shadow:none} .ds-badge-school{background:#1E4BA6;color:#fff;box-shadow:none}"
+    },
+    {
+      "name": "Story",
+      "kind": "card",
+      "description": "Headline as the link, deck, byline in small caps. No card, no Read more.",
+      "html": "<article class=\"ds-story\"><h3 class=\"ds-story-h\"><a href=\"#\">Cafeteria line moves faster after students redraw the map</a></h3><p class=\"ds-story-deck\">A sample deck: one sentence on why it matters.</p><p class=\"ds-byline\"><span class=\"ds-byline-credit\">By the News Desk</span><span>Dec. 14, 2026</span><span>4 min read</span></p></article>",
+      "css": ".ds-story{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;color:#000;max-width:60ch} .ds-story-h{font-size:34px;font-weight:700;line-height:1.12;letter-spacing:-0.015em;margin:0 0 12px;text-wrap:balance} .ds-story-h a{color:inherit;text-decoration:none} .ds-story-h a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.14em} .ds-story-h a:focus-visible{outline:2px solid #000;outline-offset:3px} .ds-story-deck{font-size:19px;line-height:1.45;color:#4D4D4D;margin:0 0 12px} .ds-byline{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#4D4D4D;margin:0} .ds-byline-credit{color:#000;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:0.045em}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice-wash",
+      "description": "The school speaking: blue top rule, blue wash, issuer credited after the body.",
+      "html": "<aside class=\"ds-notice\"><h3 class=\"ds-notice-h\">Exam week: library open until 6 p.m.</h3><p class=\"ds-notice-b\">Monday to Thursday. Quiet floor upstairs.</p><p class=\"ds-notice-from\">From the school office</p></aside>",
+      "css": ".ds-notice{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;background:#E9EEF8;color:#000;padding:16px 20px;border-top-width:4px;border-top-style:solid;border-top-color:#1E4BA6} .ds-notice-h{font-size:20px;font-weight:700;line-height:1.2;margin:0 0 8px} .ds-notice-b{font-size:17px;margin:0 0 8px} .ds-notice-from{color:#1E4BA6;font-weight:600;font-size:14px;font-variant-caps:all-small-caps;letter-spacing:0.045em;margin:0}"
+    },
+    {
+      "name": "Schedule",
+      "kind": "custom",
+      "refersTo": "schedule-time",
+      "description": "ASA timetable: typewriter blue times, Now row washed blue, changes in safelight.",
+      "html": "<table class=\"ds-sched\"><tr><td class=\"ds-sched-t\">15:30</td><td><b>Robotics</b><br><span class=\"ds-sched-p\">Lab 2</span></td></tr><tr class=\"ds-sched-now\"><td class=\"ds-sched-t\">15:40</td><td><b>Film desk</b><span class=\"ds-sched-nowmark\">Now</span><br><span class=\"ds-sched-c\">Moved to Room 204</span></td></tr></table>",
+      "css": ".ds-sched{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;border-collapse:collapse;width:100%;color:#000;font-size:17px} .ds-sched td{padding:8px 0;vertical-align:baseline;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#D4D4D4} .ds-sched-t{width:1%;white-space:nowrap;padding-right:16px!important;color:#1E4BA6;font-family:\"Courier Prime\", \"Courier New\", monospace;font-weight:700;font-variant-numeric:tabular-nums} .ds-sched-now{background:#E9EEF8} .ds-sched-nowmark{margin-left:8px;font-family:\"Courier Prime\", \"Courier New\", monospace;font-weight:700;color:#1E4BA6} .ds-sched-p{color:#4D4D4D;font-size:15px} .ds-sched-c{color:#B3121F;font-style:italic}"
+    },
+    {
+      "name": "Film Frame",
+      "kind": "custom",
+      "description": "A 16:9 title card in the Screening Room with its own sprocket strips.",
+      "html": "<figure class=\"ds-film\"><span class=\"ds-film-strip\"></span><span class=\"ds-film-gate\"><span class=\"ds-film-title\">The Long Hallway</span><span class=\"ds-film-meta\"><span>Reel 1</span><span>6:40</span></span></span><span class=\"ds-film-strip\"></span></figure>",
+      "css": ".ds-film{margin:0;display:flex;flex-direction:column;aspect-ratio:16/9;width:100%;max-width:480px;background:#000;color:#fff;overflow:hidden} .ds-film-strip{display:block;height:18px;background:repeating-linear-gradient(90deg,#fff 0 4px,#000 4px 15px,#fff 15px 20px);-webkit-mask:linear-gradient(#000 0 5px,transparent 5px 13px,#000 13px);mask:linear-gradient(#000 0 5px,transparent 5px 13px,#000 13px);background-color:#fff} .ds-film-gate{flex-grow:1;display:grid;grid-template-rows:1fr auto;padding:12px 16px;margin:0 8px;box-shadow:inset 0 0 0 1px #333} .ds-film-title{align-self:center;justify-self:center;text-align:center;max-width:22ch;font-family:\"Courier Prime\", \"Courier New\", monospace;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-0.01em} .ds-film-meta{display:flex;justify-content:space-between;font-family:\"Courier Prime\", \"Courier New\", monospace;font-weight:700;font-size:14px;color:#B3B3B3;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Section Bar",
+      "kind": "nav",
+      "description": "Masthead navigation: serif 600, 3px ink underline on the current section.",
+      "html": "<nav class=\"ds-secbar\"><a href=\"#\" aria-current=\"page\">Front page</a><a href=\"#\">Principles</a><a href=\"#\">Color</a><a href=\"#\">BIHZ TV</a></nav>",
+      "css": ".ds-secbar{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;display:flex;justify-content:center;gap:4px;border-top-width:5px;border-top-style:double;border-top-color:#000;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#D4D4D4} .ds-secbar a{display:block;padding:12px;color:#000;font-size:15px;font-weight:600;text-decoration:none;border-bottom-width:3px;border-bottom-style:solid;border-bottom-color:transparent} .ds-secbar a:hover{border-bottom-color:#8C8C8C} .ds-secbar a[aria-current=page]{border-bottom-color:#000} .ds-secbar a:focus-visible{outline:2px solid #000;outline-offset:-2px}"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "ticker-label",
+      "description": "BIHZ TV crawl: blue label, inverted strip, sprocket-hole separators, pausable.",
+      "html": "<section class=\"ds-ticker\"><span class=\"ds-ticker-label\"><span class=\"ds-ticker-dot\"></span>BIHZ Times</span><span class=\"ds-ticker-items\">Robotics wins the third match<span class=\"ds-ticker-hole\"></span>Library open late in exam week</span><button class=\"ds-ticker-pause\" aria-pressed=\"false\">Pause</button></section>",
+      "css": ".ds-ticker{font-family:ui-serif, \"New York\", \"Source Serif 4\", Georgia, serif;display:grid;grid-template-columns:auto 1fr auto;min-height:64px;background:#000;color:#fff;overflow:hidden} .ds-ticker-label{display:flex;align-items:center;gap:8px;padding:0 20px;background:#1E4BA6;color:#fff;font-weight:700;font-size:22px;white-space:nowrap} .ds-ticker-dot{width:10px;height:10px;border-radius:50%;background:#B3121F;box-shadow:0 0 0 2px #fff} .ds-ticker-items{display:flex;align-items:center;gap:20px;padding-left:20px;font-size:24px;font-weight:600;white-space:nowrap;overflow:hidden} .ds-ticker-hole{display:inline-block;width:14px;height:10px;border-radius:2px;background:currentColor;opacity:0.5;margin-left:20px} .ds-ticker-pause{appearance:none;border:0;border-left-width:1px;border-left-style:solid;border-left-color:#333;background:transparent;color:inherit;padding:0 16px;font:inherit;font-size:15px;cursor:pointer} .ds-ticker-pause:hover{background:#FFFFFF14} .ds-ticker-pause:focus-visible{outline:2px solid currentColor;outline-offset:-4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadsheet and the Screening Room",
+    "overview": "BIHZ Times is a student newspaper and a film club under one masthead, and the system is built as both rooms of that one building. Paper mode is the broadsheet: true black ink on white, a serif for reading, hairline column rules, square corners, a double rule under the nameplate. Screen mode is the screening room: the logo's own black ground with white type, where films, title cards and the hallway channel always sit. The two voices that share the page are kept apart by colour: the Times (the club's journalism) is strictly black and white like the logo, and BIHZ blue appears only where the school itself speaks.\n\nHierarchy comes from type size, weight and rules before it comes from colour. Ornament is limited to what the logo already owns: the typewriter of the wordmark and the perforations of the film strip. Pages arrive still; the only things that move on their own are the TV ticker and the reel advance.\n\nAstryx (`@astryxdesign/core` 0.7.24, extending `@astryxdesign/theme-neutral`) is the main system. Every brand decision lives in the `bihz` theme (`src/themes/bihz/bihzTheme.ts`); pages stay plain Astryx and the brand components in `src/brand/` are written in StyleX against theme tokens.\n\nThe build refuses: gradient text, glass panels and glowing edges; rounded cards for every story; tracked all-caps labels above headings; meta strings joined with dots or bars; arrows on links and buttons; emoji or clip-art icons; big-number stat tiles; stock photos; fade-up animation; and a brand-blue accent on everything.",
+    "keyCharacteristics": [
+      "True black (#000) and white (#FFF) for the Times; no brand accent on the paper.",
+      "Two modes: Paper (light, reading) and Screen (dark, #000 ground, film and TV).",
+      "BIHZ blue only for the school's voice; safelight red only for live, changes and errors.",
+      "Serif for every word you read; Courier Prime typewriter for timecodes, 24-hour times and title cards.",
+      "Radius 0 everywhere; separation by hairline rules and space, not boxes or shadows.",
+      "The sprocket rule divides once per view, under the masthead."
+    ],
+    "rules": [
+      {
+        "name": "The Two Voices Rule",
+        "body": "The Times is black and white; blue means the school is speaking. If a block is the club's own reporting, it carries no blue. A school notice, ASA time or the TV frame is the only place blue owns a region.",
+        "section": "colors"
+      },
+      {
+        "name": "The Safelight Rule",
+        "body": "Red appears only for live, changes and errors. It is never decoration, never a highlight, never a second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Accent Rule",
+        "body": "The accent token is ink itself. Emphasis is a bigger or bolder headline, not a colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typewriter Rule",
+        "body": "The typewriter speaks for the machine: timecodes, 24-hour times, title cards. Everything a person reads as prose is serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headlines, labels, buttons and badges are sentence case. No all-caps labels, no eyebrows or kickers above a headline; section names live in the section bar.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing on the page casts a shadow. Only things that float over the page (popovers, menus, dialogs) do.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Longhand Rule",
+        "body": "In StyleX, borders are written as longhands (`borderBlockEndWidth`, `borderBlockEndStyle`, `borderBlockEndColor`), never shorthand; StyleX drops the shorthand.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set Times content in true black (#000000) on white (#FFFFFF), or white on #000000 in Screen mode.",
+      "**Do** use BIHZ blue (#1E4BA6, #8DB0F5 on dark) only where the school speaks: notices, ASA times, the `school` badge, the TV band and ticker label.",
+      "**Do** keep safelight (#B3121F, #FF6B5E on dark) for live, changes and errors.",
+      "**Do** set every reading word in the serif stack (`ui-serif, \"New York\", \"Source Serif 4\"`) and timecodes, 24-hour times and title cards in Courier Prime.",
+      "**Do** use the editorial text roles (`headline-xl`, `headline`, `headline-sm`, `deck`, `article`, `byline`, `dateline`, `caption`, `timecode`, `section`); never raw sizes.",
+      "**Do** keep every corner square (radius 0).",
+      "**Do** separate stories with hairline column rules and space; use Card only for a separate, movable item.",
+      "**Do** write borders in StyleX as longhands (width, style, colour).",
+      "**Do** caption and credit every photo and still; use a FilmFrame title card until a real still exists.",
+      "**Do** make anything that moves pausable, and still under reduced motion.",
+      "**Do** change the brand in the `bihz` theme, never in page code."
+    ],
+    "donts": [
+      "**Don't** add a brand-blue accent to Times content, buttons or links.",
+      "**Don't** use the sprocket rule as a divider more than once per view, between paragraphs or around cards.",
+      "**Don't** put an eyebrow or kicker label above a headline, or set labels in all caps.",
+      "**Don't** add arrows to links or buttons; name the action instead.",
+      "**Don't** join meta strings with dots or bars; set them apart with space.",
+      "**Don't** add shadows to anything that sits on the page; only popovers, menus and dialogs float.",
+      "**Don't** use gradient text, glass panels, glows, emoji icons, stat tiles or stock photos.",
+      "**Don't** animate page loads, section entrances or scrolling.",
+      "**Don't** re-typeset the nameplate; it is the logo file.",
+      "**Don't** use Title Case for headlines, labels or badges; sentence case only."
+    ]
+  }
+}
