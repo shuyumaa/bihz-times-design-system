@@ -1,0 +1,25 @@
+/* Astryx base: reset and prebuilt component styles. Themes load from astryx-themes.js. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+/* Fonts load with the theme: src/themes/bihz/bihz.fonts.css. */
+
+/* ---- Browser surfaces in ink ---- */
+html { scroll-behavior: smooth; }
+::selection { background: #000000; color: #FFFFFF; }
+p, dd, figcaption, li, td { text-wrap: pretty; }
+[data-astryx-theme] { caret-color: var(--color-text-primary); accent-color: var(--color-text-primary); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- Print: the page as a newspaper page ----
+   The masthead stays; the section bar, mode switch, outline rail and footer go.
+   Body copy drops to 10.5 pt, links print their colour as ink. */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html { font-size: 10.5pt; }
+  [data-astryx-theme] { --color-background-body: #FFFFFF; --color-text-primary: #000000; }
+  aside[aria-label="On this page"], footer, button { display: none !important; }
+  a { color: #000000 !important; }
+  figure, blockquote, tr { break-inside: avoid-page; }
+  h1, h2, h3 { break-after: avoid-page; }
+}

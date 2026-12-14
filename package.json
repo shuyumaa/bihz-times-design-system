@@ -1,0 +1,43 @@
+{
+  "name": "bihz-times-design-system",
+  "version": "1.0.0",
+  "description": "BIHZ Times design system, built on Astryx",
+  "scripts": {
+    "dev": "vite",
+    "build": "npx astryx theme build src/themes/bihz/bihzTheme.ts && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "doctor": "npx astryx doctor --built dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shuyumaa/bihz-times-design-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shuyumaa/bihz-times-design-system/issues"
+  },
+  "homepage": "https://github.com/shuyumaa/bihz-times-design-system#readme",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.24",
+    "@astryxdesign/core": "^0.7.24",
+    "@astryxdesign/theme-neutral": "^0.7.24",
+    "@heroicons/react": "^2.2.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@stylexjs/unplugin": "^0.19.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8"
+  },
+  "private": true,
+  "type": "module"
+}
