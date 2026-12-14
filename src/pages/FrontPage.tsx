@@ -4,7 +4,7 @@ import {VStack, HStack} from '@astryxdesign/core/Stack';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Divider} from '@astryxdesign/core/Divider';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
-import {Button} from '@astryxdesign/core/Button';
+import {Link} from '@astryxdesign/core/Link';
 import {Columns, Column} from '../brand/Columns';
 import {Story} from '../brand/Story';
 import {Byline} from '../brand/Byline';
@@ -85,10 +85,6 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
               </Text>
             </Prose>
             <Byline credit="By the BIHZ Times Design Desk" date="Vol. I, first edition" />
-            <HStack gap={3} wrap="wrap">
-              <Button label="Read the principles" variant="primary" onClick={() => onNavigate('principles')} />
-              <Button label="See the components" variant="secondary" onClick={() => onNavigate('components')} />
-            </HStack>
             <Divider />
             <VStack xstyle={styles.leadBody}>
               <VStack gap={4}>
@@ -102,6 +98,15 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
                     It is built on Astryx. Every page here is made from Astryx components wearing the BIHZ theme, so the
                     rules travel: change the theme and every story, schedule and screen follows. Start with the
                     principles, then take what you need.
+                  </Text>
+                  <Text as="p" type="article">
+                    <em>
+                      Continued in{' '}
+                      <Link href="#/principles" onClick={e => (e.preventDefault(), onNavigate('principles'))}>
+                        Principles
+                      </Link>
+                      .
+                    </em>
                   </Text>
                 </Prose>
               </VStack>
@@ -163,7 +168,7 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
         <Column span={4} isLast>
           <Story
             headline="The film strip is the only ornament"
-            deck="Hairlines separate stories, a double rule closes the masthead, and the sprocket rule from the logo appears once per view. Nothing else decorates the page."
+            deck="Hairlines separate stories, a double rule closes the masthead, and the sprocket rule from the logo divides the page once, under the masthead. Film frames carry their own perforations. Nothing else decorates the page."
             href="#/layout"
             onNavigate={() => onNavigate('layout')}
           />
@@ -208,11 +213,11 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
         <Column span={6} isFirst>
           <VStack gap={3}>
             <Text as="h2" type="headline">
-              Start a page in four lines
+              Start a page
             </Text>
             <Prose>
               <Text as="p" type="article" color="secondary">
-                Install Astryx and the theme, import the styles once, and wrap the app in the BIHZ theme. From then on,
+                Install Astryx, run npx astryx theme add bihz, import the styles once, and wrap the app in the BIHZ theme. From then on,
                 build with Astryx components and the editorial text types.
               </Text>
             </Prose>
@@ -226,7 +231,8 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
             code={`import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import {Theme} from '@astryxdesign/core/theme';
-import {themes} from './astryx-themes'; // npx astryx theme add bihz
+import {Text} from '@astryxdesign/core/Text';
+import {themes} from './astryx-themes';
 
 <Theme theme={themes.bihz} mode="light">
   <Text as="h1" type="headline-xl">Your headline</Text>

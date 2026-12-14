@@ -23,7 +23,7 @@ OWN-WORLD: True black #000 on white #FFF for the Times; Screening Room dark (#00
 
 STORY: Members open the front page, see the logo and the edition line, read the principles as lead stories, jump by section bar to foundations or components, copy a pattern, and preview the TV channel.
 
-FIRST VIEWPORT: The ears and nameplate (inverted logo with the BIHZ Times wordmark), a dateline strip with the edition and date, a section bar under a double rule, then a lead story "All the news that fits the frame" across eight columns with a three-column side rail of index links. The primary action is the section bar.
+FIRST VIEWPORT: The ears and nameplate (inverted logo with the BIHZ Times wordmark), a dateline strip with the edition and date, a section bar under a double rule, then a lead story across eight columns (adapted in build: the motto "All the news that fits the frame" lives in the left ear; the lead headline states the system's thesis, "One paper for the newsroom and the screening room", and the lead ends in a newspaper jump line, "Continued in Principles", instead of buttons) with a three-column side rail of index links. The primary action is the section bar.
 
 FORM: Broadsheet front page (Read mode). seed: none (pinned): "like NY Times with those ancient styled fonts new york apple", plus the user's TV ask: "bottom section scrolling news, right ASA club time schedules, left etc."
 

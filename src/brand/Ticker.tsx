@@ -17,6 +17,10 @@ export type TickerProps = {
   isLive?: boolean;
   /** "tv" sets type for reading across a room: 36 px headlines on a 1080p canvas. */
   size?: 'page' | 'tv';
+  /** Hold the crawl from outside, e.g. when BIHZ TV's channel control pauses everything. */
+  isPaused?: boolean;
+  /** Show the strip's own Pause button. Off when a parent control owns pausing. */
+  hasControl?: boolean;
 };
 
 const crawl = stylex.keyframes({
@@ -121,7 +125,7 @@ const styles = stylex.create({
   },
 });
 
-export function Ticker({label, items, duration = 60, isLive = false, size = 'page'}: TickerProps) {
+export function Ticker({label, items, duration = 60, isLive = false, size = 'page', isPaused: isHeldOutside = false, hasControl = true}: TickerProps) {
   const tv = size === 'tv';
   const [isPaused, setPaused] = useState(false);
   const [isHeld, setHeld] = useState(false);
@@ -137,7 +141,7 @@ export function Ticker({label, items, duration = 60, isLive = false, size = 'pag
         onMouseEnter={() => setHeld(true)}
         onMouseLeave={() => setHeld(false)}>
         <span
-          {...stylex.props(styles.track, (isPaused || isHeld) && styles.paused)}
+          {...stylex.props(styles.track, (isPaused || isHeld || isHeldOutside) && styles.paused)}
           style={{animationDuration: `${duration}s`}}
           aria-hidden="true">
           {loop.map((text, i) => (
@@ -153,6 +157,7 @@ export function Ticker({label, items, duration = 60, isLive = false, size = 'pag
           ))}
         </ul>
       </span>
+      {hasControl ? (
       <button
         type="button"
         {...stylex.props(styles.pause, tv && styles.tvPause)}
@@ -160,6 +165,7 @@ export function Ticker({label, items, duration = 60, isLive = false, size = 'pag
         onClick={() => setPaused(p => !p)}>
         {isPaused ? 'Play' : 'Pause'}
       </button>
+      ) : null}
     </section>
   );
 }

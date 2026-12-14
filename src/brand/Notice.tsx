@@ -8,6 +8,7 @@ import {VStack} from '@astryxdesign/core/Stack';
  *
  * Use for announcements from BIHZ itself: schedule changes, deadlines, closures,
  * ASA sign-ups. Never use it for the club's own reporting; that stays black and white.
+ * The issuer is credited after the body, like a byline, never as a label above the title.
  */
 export type NoticeProps = {
   title: string;
@@ -44,6 +45,12 @@ export function Notice({title, children, from, tone = 'wash'}: NoticeProps) {
   return (
     <aside {...stylex.props(styles.root, solid ? styles.solid : styles.wash)} aria-label={title}>
       <VStack gap={2}>
+        <Text as="h3" type="headline-sm" color="inherit" display="block">
+          {title}
+        </Text>
+        <Text as="div" type="body" color="inherit">
+          {children}
+        </Text>
         {from ? (
           <span {...stylex.props(styles.from, solid && styles.fromSolid)}>
             <Text type="byline" color="inherit">
@@ -51,12 +58,6 @@ export function Notice({title, children, from, tone = 'wash'}: NoticeProps) {
             </Text>
           </span>
         ) : null}
-        <Text as="h3" type="headline-sm" color="inherit" display="block">
-          {title}
-        </Text>
-        <Text as="div" type="body" color="inherit">
-          {children}
-        </Text>
       </VStack>
     </aside>
   );
