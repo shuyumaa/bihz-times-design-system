@@ -47,8 +47,7 @@ export function SiteFooter({sections, onNavigate}: {sections: Section[]; onNavig
         <VStack gap={2}>
           <Text type="headline-sm">BIHZ Times Design System</Text>
           <Text type="supporting" color="secondary">
-            Built on Astryx 0.7. Version 1.0, 2026–27 school year. Maintained by the club’s design desk; changes go
-            through the Contribute process.
+            Version 1.2. Built on Astryx.
           </Text>
         </VStack>
         <nav aria-label="All sections">

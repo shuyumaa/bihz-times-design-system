@@ -9,47 +9,51 @@ import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 
 export type SwatchProps = {
   name: string;
-  token: string;
-  /** Light and dark values, as published. */
-  light: string;
-  dark?: string;
-  role: string;
-  /** Measured contrast against paper (light) and screen (dark), e.g. "21:1". */
-  contrast?: string;
+  /** The hex value. */
+  value: string;
+  /** Optional token name, set small under the value. */
+  token?: string;
+  /** "lg" for the three voice colors; "md" for greys. */
+  size?: 'md' | 'lg';
+  /** Type color on the chip for "lg": the label sits inside the color. */
+  on?: string;
 };
 
 const swatch = stylex.create({
   chip: {
-    height: 88,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    gap: 'var(--spacing-1)',
+    padding: 'var(--spacing-5)',
     boxShadow: 'inset 0 0 0 1px var(--color-border)',
   },
-  split: {display: 'grid', gridTemplateColumns: '1fr 1fr', height: 88, boxShadow: 'inset 0 0 0 1px var(--color-border)'},
-  half: {height: '100%'},
+  md: {height: 120},
+  lg: {height: 280},
+  bigName: {fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1.75rem', lineHeight: 1.1},
+  bigValue: {fontFamily: 'var(--font-family-code)', fontWeight: 700, fontSize: '1rem'},
 });
 
-export function Swatch({name, token, light, dark, role, contrast}: SwatchProps) {
+export function Swatch({name, value, token, size = 'md', on}: SwatchProps) {
+  if (size === 'lg') {
+    return (
+      <figure {...stylex.props(swatch.chip, swatch.lg)} style={{backgroundColor: value, color: on, margin: 0}}>
+        <span {...stylex.props(swatch.bigName)}>{name}</span>
+        <span {...stylex.props(swatch.bigValue)}>{value}</span>
+      </figure>
+    );
+  }
   return (
     <VStack as="figure" gap={2}>
-      {dark && dark !== light ? (
-        <span {...stylex.props(swatch.split)} aria-hidden="true">
-          <span {...stylex.props(swatch.half)} style={{backgroundColor: light}} />
-          <span {...stylex.props(swatch.half)} style={{backgroundColor: dark}} />
-        </span>
-      ) : (
-        <span {...stylex.props(swatch.chip)} style={{backgroundColor: light}} aria-hidden="true" />
-      )}
+      <span {...stylex.props(swatch.chip, swatch.md)} style={{backgroundColor: value}} aria-hidden="true" />
       <VStack as="figcaption" gap={0.5}>
         <Text type="headline-sm">{name}</Text>
-        <Text type="code" size="sm">
-          {token}
+        <Text type="timecode" color="secondary">
+          {value}
         </Text>
-        <Text type="supporting" color="secondary">
-          {dark && dark !== light ? `${light} on paper, ${dark} on screen` : light}
-        </Text>
-        <Text type="supporting">{role}</Text>
-        {contrast ? (
-          <Text type="supporting" color="secondary">
-            Contrast {contrast}
+        {token ? (
+          <Text type="code" size="sm" color="secondary">
+            {token}
           </Text>
         ) : null}
       </VStack>
@@ -134,7 +138,7 @@ export function Example({
       <figure {...stylex.props(ex.stage, isCentered && ex.center)} aria-label={title}>
         {children}
       </figure>
-      {code ? <CodeBlock code={code} language="tsx" width="100%" title={title} container="section" /> : null}
+      {code ? <CodeBlock code={code} language="tsx" width="100%" title={title} container="section" size="sm" isCollapsible collapsibleThreshold={3} /> : null}
     </VStack>
   );
 }

@@ -5,7 +5,6 @@ import {VStack, HStack} from '@astryxdesign/core/Stack';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Button} from '@astryxdesign/core/Button';
 import {Badge} from '@astryxdesign/core/Badge';
-import {Link} from '@astryxdesign/core/Link';
 import {Blockquote} from '@astryxdesign/core/Blockquote';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {TextArea} from '@astryxdesign/core/TextArea';
@@ -14,11 +13,10 @@ import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import {Banner} from '@astryxdesign/core/Banner';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {Divider} from '@astryxdesign/core/Divider';
-import {Table} from '@astryxdesign/core/Table';
 import {Icon} from '@astryxdesign/core/Icon';
 import {FilmIcon, MagnifyingGlassIcon} from '@heroicons/react/24/outline';
-import {DocPage, DocSection, Prose} from '../docs/DocPage';
-import {Example, Facts, DoDont, DoDontPair} from '../docs/kit';
+import {DocPage, DocSection} from '../docs/DocPage';
+import {Example, Facts} from '../docs/kit';
 import {Story} from '../brand/Story';
 import {Byline} from '../brand/Byline';
 import {Caption} from '../brand/Caption';
@@ -28,16 +26,6 @@ import {Schedule} from '../brand/Schedule';
 import {Columns, Column} from '../brand/Columns';
 import {ScreeningPoster, NoticePoster, SocialPost, SocialStory} from '../brand/Posters';
 import {stories, films, asa, SAMPLE_NOTE} from '../content/samples';
-
-const OUTLINE = [
-  {id: 'p-article', label: 'Article', level: 2 as const},
-  {id: 'p-film', label: 'Film page', level: 2 as const},
-  {id: 'p-section', label: 'Section front', level: 2 as const},
-  {id: 'p-submit', label: 'Submit a story', level: 2 as const},
-  {id: 'p-corrections', label: 'Corrections', level: 2 as const},
-  {id: 'p-states', label: 'Empty and error states', level: 2 as const},
-  {id: 'p-formats', label: 'Print and social', level: 2 as const},
-];
 
 const styles = stylex.create({
   dropcap: {
@@ -72,7 +60,7 @@ function PhotoSlot({label}: {label: string}) {
   return (
     <figure {...stylex.props(styles.figure)}>
       <VStack xstyle={styles.photo} aria-hidden="true">
-        <Text type="caption">Photo: 3:2, at least 1600 px wide</Text>
+        <Text type="caption">3:2 photo</Text>
       </VStack>
       <Caption credit="Photo by a club member">{label}</Caption>
     </figure>
@@ -97,14 +85,8 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
   }
 
   return (
-    <DocPage
-      title="Pages"
-      deck="Whole pages, assembled from the components. Start every new page from one of these and change the content, not the frame."
-      outline={OUTLINE}>
-      <DocSection
-        id="p-article"
-        title="Article"
-        intro="The page most readers see. One column at reading measure, the headline doing the work, nothing beside the text that competes with it.">
+    <DocPage title="Pages" deck="Start from one of these. Change the content, not the frame.">
+      <DocSection id="p-article" title="Article">
         <Example title="Article template">
           <VStack as="article" gap={5} maxWidth="var(--bihz-measure)">
             <VStack gap={3}>
@@ -119,7 +101,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
               </Text>
               <Byline {...stories.lead.byline} />
             </VStack>
-            <PhotoSlot label="The library’s reading room, set for forty, an hour before the doors opened." />
+            <PhotoSlot label="The reading room, set for forty." />
             <Text as="p" type="article" xstyle={styles.dropcap}>
               The projector came from the science department and the screen was a bedsheet, ironed twice. By 3:45 p.m. every chair in the reading room was taken, and the club’s first premiere had a standing crowd before the lights went down.
             </Text>
@@ -139,21 +121,9 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             </VStack>
           </VStack>
         </Example>
-        <Facts
-          rows={[
-            ['Order', 'Section badge, headline, deck, byline, lead photo, body. Never move the byline below the photo.'],
-            ['Measure', '68 characters. The body never runs wider, even on a desktop.'],
-            ['Drop cap', 'First paragraph of features and the lead story only. News briefs start plain.'],
-            ['Pull quote', 'At most one per 600 words, from someone named in the story.'],
-            ['End of story', 'Corrections, then the desk credit. No “related stories” carousel, no share-button row.'],
-          ]}
-        />
       </DocSection>
 
-      <DocSection
-        id="p-film"
-        title="Film page"
-        intro="Every club film gets one. The title card leads, because the film is the work; credits read like the end of a film, not a team page.">
+      <DocSection id="p-film" title="Film page">
         <Example title="Film page template">
           <Columns label="Film page sample">
             <Column span={7} isFirst>
@@ -198,16 +168,9 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             </Column>
           </Columns>
         </Example>
-        <DoDontPair>
-          <DoDont kind="do" note="Set film titles in italics in running text and on the film page headline." />
-          <DoDont kind="dont" note="Use a still from the film as a background with text laid over it. The title card is the poster." />
-        </DoDontPair>
       </DocSection>
 
-      <DocSection
-        id="p-section"
-        title="Section front"
-        intro="News, Features, Sports, Film. A lead, two seconds, then briefs, with column rules between them. The newest is not always the lead; the editor decides.">
+      <DocSection id="p-section" title="Section front">
         <Example title="Section front template">
           <VStack gap={4}>
             <Text as="h1" type="headline-xl" display="block">
@@ -239,17 +202,14 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
         </Example>
       </DocSection>
 
-      <DocSection
-        id="p-submit"
-        title="Submit a story"
-        intro="Any student can pitch. The form asks for what an editor needs to say yes, and every error says how to fix it. Try sending it empty.">
+      <DocSection id="p-submit" title="Submit a story" intro="Try sending it empty.">
         <Example title="Pitch form">
           <VStack as="form" gap={5} maxWidth="40rem" onSubmit={e => (e.preventDefault(), submit())}>
             {sent === 'ok' ? (
-              <Banner status="success" title="Pitch sent" description="An editor from the desk you chose will reply within two school days." collapsible={false} />
+              <Banner status="success" title="Pitch sent" description="An editor replies within two school days." collapsible={false} />
             ) : null}
             {sent === 'invalid' ? (
-              <Banner status="error" title="Your pitch wasn’t sent" description="Fix the fields marked below, then send it again." collapsible={false} />
+              <Banner status="error" title="Your pitch wasn’t sent" description="Fix the marked fields and send again." collapsible={false} />
             ) : null}
             <TextInput
               label="Your name"
@@ -281,7 +241,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
               value={pitch}
               onChange={setPitch}
               isRequired
-              description="Two or three sentences: what happened, and why readers should care."
+              description="Two or three sentences."
               status={pitchError ? {type: 'error', message: 'Write at least one full sentence, 20 characters or more.'} : undefined}
             />
             <CheckboxInput label="I took, or have permission to use, every photo I send" value={hasRights} onChange={setRights} />
@@ -290,19 +250,9 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             </HStack>
           </VStack>
         </Example>
-        <Facts
-          rows={[
-            ['Button', 'Names the action: Send pitch. The confirmation repeats it: Pitch sent.'],
-            ['Errors', 'Shown after the first send, beside the field, with the fix. A summary banner sits at the top so a screen reader hears it first.'],
-            ['Required', 'Marked on the label. Optional fields say “optional”; required is the default.'],
-          ]}
-        />
       </DocSection>
 
-      <DocSection
-        id="p-corrections"
-        title="Corrections"
-        intro="Corrections go at the end of the story, dated, and say what was wrong.">
+      <DocSection id="p-corrections" title="Corrections">
         <Example title="Correction note">
           <VStack gap={2} maxWidth="var(--bihz-measure)" xstyle={styles.correction}>
             <Text type="body">
@@ -310,22 +260,15 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             </Text>
           </VStack>
         </Example>
-        <DoDontPair>
-          <DoDont kind="do" note="Fix the text, then add a dated note that says what changed." />
-          <DoDont kind="dont" note="Edit quietly, or write “updated” without saying what was wrong." />
-        </DoDontPair>
       </DocSection>
 
-      <DocSection
-        id="p-states"
-        title="Empty and error states"
-        intro="Say what happened and what to do next, in the paper’s voice. No apologies, no illustrations, no jokes.">
+      <DocSection id="p-states" title="States">
         <Grid columns={{minWidth: 280, max: 2}} gap={5}>
           <Example title="No search results">
             <EmptyState
               icon={<Icon icon={MagnifyingGlassIcon} size="lg" />}
               title="No stories match “robtics”"
-              description="Check the spelling, or search for a desk: News, Features, Sports, Film."
+              description="Check the spelling."
               actions={<Button label="Clear search" variant="secondary" />}
             />
           </Example>
@@ -333,7 +276,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             <EmptyState
               icon={<Icon icon={FilmIcon} size="lg" />}
               title="No films this term"
-              description="Films appear here after their premiere. Pitch one to the film desk."
+              description="Films appear here after their premiere."
               actions={<Button label="Pitch a film" variant="primary" />}
             />
           </Example>
@@ -343,7 +286,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
                 This page isn’t in the paper
               </Text>
               <Text as="p" type="body">
-                The link may be old, or the story was moved. Try the front page or search the archive.
+                The link may be old.
               </Text>
               <HStack gap={3} wrap="wrap">
                 <Button label="Go to the front page" variant="primary" />
@@ -355,18 +298,15 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             <Banner
               status="error"
               title="The film didn’t load"
-              description="The school network may be blocking video. Try again, or watch it in the Media Lab."
+              description="Try again, or watch it in the Media Lab."
               collapsible={false}
             />
           </Example>
         </Grid>
       </DocSection>
 
-      <DocSection
-        id="p-formats"
-        title="Print and social"
-        intro="The same system, off the screen. Each piece below is drawn at its real size and scaled to fit; the components are in src/brand/Posters.tsx.">
-        <Grid columns={{minWidth: 220, max: 4}} gap={6}>
+      <DocSection id="p-formats" title="Print and social">
+        <Grid columns={{minWidth: 320, max: 2}} gap={8}>
           <VStack as="figure" gap={2} xstyle={styles.figure}>
             <ScreeningPoster
               title={films[0].title}
@@ -377,7 +317,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
               line={films[0].logline}
               entry="Free. Forty seats, first come."
             />
-            <Caption>Screening poster, A3. Black and white: the film is the club’s work.</Caption>
+            <Caption>Screening poster, A3</Caption>
           </VStack>
           <VStack as="figure" gap={2} xstyle={styles.figure}>
             <NoticePoster
@@ -391,11 +331,11 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
               from="From the ASA office"
               posted="Dec. 14, 2026"
             />
-            <Caption>Notice poster, A4. Solid BIHZ blue: the school speaking, so no club logo.</Caption>
+            <Caption>Notice poster, A4</Caption>
           </VStack>
           <VStack as="figure" gap={2} xstyle={styles.figure}>
             <SocialPost headline={stories.second.headline} deck={stories.second.deck} credit="By the Features Desk" />
-            <Caption>Social post, 1080 × 1350. The nameplate and its double rule, then one story.</Caption>
+            <Caption>Social post, 1080 × 1350</Caption>
           </VStack>
           <VStack as="figure" gap={2} xstyle={styles.figure}>
             <SocialStory
@@ -406,30 +346,9 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
               where="Library reading room"
               line={films[0].logline}
             />
-            <Caption>Social story, 1080 × 1920. The keyline marks where the link sticker goes.</Caption>
+            <Caption>Social story, 1080 × 1920</Caption>
           </VStack>
         </Grid>
-        <Table
-          density="compact"
-          data={[
-            {format: 'Screening poster', size: 'A3 portrait', rules: 'Sprocket strip top and bottom, the title card, “A BIHZ Times film,” then day, time and room in large serif. Logo bottom right.'},
-            {format: 'Notice poster', size: 'A4 portrait', rules: 'Solid BIHZ blue, white serif. Headline, one sentence, then When and Where in the typewriter. Credit last.'},
-            {format: 'Social post', size: '1080 × 1350', rules: 'White. Logo and double rule at the top, headline, deck, desk credit. No stickers, no gradient, no photo filters.'},
-            {format: 'Social story', size: '1080 × 1920', rules: 'The Screening Room. Logo, title card, day and room. Keep the bottom 300 px clear for the link sticker.'},
-            {format: 'Print edition', size: 'A4, two columns', rules: 'Masthead from the site, 10.5 pt serif body, column rule between.'},
-          ]}
-          columns={[
-            {key: 'format', header: 'Format'},
-            {key: 'size', header: 'Size'},
-            {key: 'rules', header: 'Rules'},
-          ]}
-        />
-        <Prose>
-          <Text as="p" type="article">
-            When in doubt, print the page from this site. The print styles drop the section bar and the mode switch, keep the masthead, and set the article at 10.5 point. For the screen on the wall, see{' '}
-            <Link href="#/tv">BIHZ TV</Link>.
-          </Text>
-        </Prose>
       </DocSection>
     </DocPage>
   );

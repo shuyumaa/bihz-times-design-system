@@ -1,20 +1,24 @@
+import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {Table} from '@astryxdesign/core/Table';
 import {Badge} from '@astryxdesign/core/Badge';
-import {DocPage, DocSection, Prose} from '../docs/DocPage';
-import {DoDont, DoDontPair, Facts} from '../docs/kit';
+import {DocPage, DocSection} from '../docs/DocPage';
 import {ink} from '../themes/bihz/bihzTheme';
 import {grade, ratio} from '../docs/contrast';
 
-const OUTLINE = [
-  {id: 'a-standard', label: 'The standard', level: 2 as const},
-  {id: 'a-contrast', label: 'Contrast', level: 2 as const},
-  {id: 'a-keyboard', label: 'Keyboard and focus', level: 2 as const},
-  {id: 'a-motion', label: 'Motion', level: 2 as const},
-  {id: 'a-media', label: 'Photos and films', level: 2 as const},
-  {id: 'a-tv', label: 'BIHZ TV', level: 2 as const},
-  {id: 'a-checklist', label: 'Before you publish', level: 2 as const},
-];
+const st = stylex.create({
+  sample: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 72,
+    height: 48,
+    fontFamily: 'var(--font-family-heading)',
+    fontWeight: 700,
+    fontSize: '1.5rem',
+    boxShadow: 'inset 0 0 0 1px var(--color-border)',
+  },
+});
 
 const pairs: [string, string, string, string][] = [
   ['Body on paper', ink.black, ink.paper, 'Paper'],
@@ -31,28 +35,22 @@ const pairs: [string, string, string, string][] = [
 
 export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
   return (
-    <DocPage
-      title="Accessibility"
-      deck="Every reader should be able to get the story: on a phone, with a screen reader, with the motion turned off, or from across a corridor."
-      outline={OUTLINE}>
-      <DocSection id="a-standard" title="The standard" intro="WCAG 2.2, level AA, for every page and every component. The Astryx parts meet it out of the box; the BIHZ parts are checked against the same list.">
-        <Facts
-          rows={[
-            ['Type', 'Body never smaller than 17 px on the web or 28 px on BIHZ TV. Text can be zoomed to 200% without anything breaking.'],
-            ['Structure', 'One h1 per page. Headings in order. Lists are lists, tables are tables, the section bar is a nav.'],
-            ['Language', 'Plain words. Spell out an abbreviation the first time it appears.'],
-            ['Colour', 'Never the only signal. Live has a word; Now has a word; an error has a message.'],
-          ]}
-        />
-      </DocSection>
-
-      <DocSection id="a-contrast" title="Contrast" intro="Every color pair the system uses, computed with the WCAG formula from the values in the theme file.">
+    <DocPage title="Accessibility" deck="WCAG 2.2 AA. On a phone, with a screen reader, with motion off, from across a corridor.">
+      <DocSection id="a-contrast" title="Contrast">
         <Table
           density="compact"
-          data={pairs.map(([pair, fg, bg, mode]) => ({pair, fg, bg, mode}))}
+          data={pairs.map(([pair, fg, bg]) => ({pair, fg, bg}))}
           columns={[
+            {
+              key: 'sample',
+              header: 'Sample',
+              renderCell: r => (
+                <span {...stylex.props(st.sample)} style={{color: r.fg, background: r.bg}} aria-hidden="true">
+                  Aa
+                </span>
+              ),
+            },
             {key: 'pair', header: 'Pair'},
-            {key: 'mode', header: 'Mode'},
             {key: 'ratio', header: 'Ratio', renderCell: r => <Text type="body" hasTabularNumbers>{ratio(r.fg, r.bg)}</Text>},
             {
               key: 'grade',
@@ -64,67 +62,21 @@ export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
             },
           ]}
         />
-        <Prose>
-          <Text as="p" type="body" color="secondary">
-            The control edge only has to reach 3:1, the bar for non-text parts. Hairline rules between columns are decoration and carry no meaning, so they are exempt.
-          </Text>
-        </Prose>
       </DocSection>
 
-      <DocSection id="a-keyboard" title="Keyboard and focus" intro="Everything a mouse can do, a keyboard can do, in the order a reader would expect.">
-        <Facts
-          rows={[
-            ['Focus ring', '2 px solid ink, 3 px from the edge. White on the screen. Never removed, never replaced with a colour change.'],
-            ['Order', 'Masthead, section bar, page, outline rail, footer. Nothing jumps.'],
-            ['Story links', 'The headline is the link. One tab stop per story, not three.'],
-            ['Ticker', 'The Pause button is reachable and labelled; the crawl also stops on hover.'],
-            ['Forms', 'Labels are always visible and tied to their fields. Errors are announced.'],
-          ]}
-        />
-      </DocSection>
-
-      <DocSection id="a-motion" title="Motion" intro="Only the ticker moves on its own. When a reader asks for less motion, it stops.">
-        <DoDontPair>
-          <DoDont kind="do" note="Let prefers-reduced-motion stop the ticker and show the headlines as a static line." />
-          <DoDont kind="dont" note="Autoplay video with sound, or animate anything that flashes more than three times a second." />
-        </DoDontPair>
-      </DocSection>
-
-      <DocSection id="a-media" title="Photos and films" intro="Describe every photo and film for readers who cannot see or hear it.">
-        <Facts
-          rows={[
-            ['Alt text', 'What the photo shows that the caption doesn’t: “Students stand along the back wall of the full reading room.” Decorative images get an empty alt.'],
-            ['Captions', 'Every photo has one, written as a sentence, with the credit.'],
-            ['Subtitles', 'Every club film ships with subtitles, burned in for BIHZ TV and as a caption file online. Speaker names in brackets when it isn’t obvious.'],
-            ['Transcripts', 'Interviews and documentaries get a text transcript under the player.'],
-            ['Title cards', 'The FilmFrame is labelled “Title card: …” so a screen reader hears the film’s name, not a picture of one.'],
-          ]}
-        />
-      </DocSection>
-
-      <DocSection id="a-tv" title="BIHZ TV" intro="A wall screen has no keyboard and no screen reader, so it has its own rules.">
-        <Facts
-          rows={[
-            ['Distance', 'Nothing smaller than 28 px at 1080p. Contrast 7:1 or better, because hallway light reduces contrast on a wall screen.'],
-            ['Time', 'A slide holds 12 seconds. Anything that needs longer to read goes on the website.'],
-            ['Sound', 'The channel is silent. Films that need sound play in the Media Lab, not the corridor.'],
-            ['Duplication', 'Everything on the channel is also on the website, where it can be read at any pace.'],
-          ]}
-        />
-      </DocSection>
-
-      <DocSection id="a-checklist" title="Before you publish" intro="Run through this for every story and every new page.">
+      <DocSection id="a-checklist" title="Before you publish">
         <Table
           density="compact"
           data={[
-            {check: 'Every image has alt text or is marked decorative'},
-            {check: 'Every film has subtitles'},
-            {check: 'Headings run in order, one h1'},
-            {check: 'Links say where they go, out of context'},
-            {check: 'The page works with a keyboard alone, focus always visible'},
-            {check: 'Nothing is shown by colour alone'},
-            {check: 'The page reads at 200% zoom and at 320 px wide'},
-            {check: 'Screen mode has been checked, not only Paper'},
+            {check: 'Alt text on every image'},
+            {check: 'Subtitles on every film'},
+            {check: 'One h1, headings in order'},
+            {check: 'Links say where they go'},
+            {check: 'Works by keyboard, focus visible'},
+            {check: 'Nothing by colour alone'},
+            {check: 'Reads at 200% zoom and 320 px'},
+            {check: 'Checked in Paper and Screen'},
+            {check: 'Ticker stops under reduced motion'},
           ]}
           columns={[{key: 'check', header: 'Check'}]}
         />
