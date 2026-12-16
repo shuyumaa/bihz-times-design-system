@@ -121,7 +121,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
         />
       </DocSection>
 
-      <DocSection id="c-byline" title="Byline and caption" intro="Credit is part of the story. Names in small caps, dates in house style, captions in italic with the credit last.">
+      <DocSection id="c-byline" title="Byline and caption" intro="Every story and image names who made it. Names in small caps, dates in house style, captions in italic with the credit last.">
         <Example
           title="Byline.tsx, Caption.tsx"
           code={`<Byline credit="By Ana Ruiz" date="Dec. 14, 2026" dateTime="2026-12-14" length="5 min read" />
@@ -142,7 +142,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
         />
       </DocSection>
 
-      <DocSection id="c-notice" title="Notice" intro="The school speaking. The one place BIHZ blue owns a region. Use the solid tone for the single most urgent notice on a page or screen.">
+      <DocSection id="c-notice" title="Notice" intro="The school speaking, in a blue frame. Use the solid tone, a blue ground with white type, for the single most urgent notice on a page or screen.">
         <Example
           title="Notice.tsx"
           code={`<Notice title="Robotics moves to Room 204 today" from="From the ASA office">…</Notice>
@@ -158,7 +158,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
         </Example>
       </DocSection>
 
-      <DocSection id="c-schedule" title="Schedule" intro="A timetable from the school. Times in the typewriter, current slot marked with the word Now, changes in safelight.">
+      <DocSection id="c-schedule" title="Schedule" intro="A timetable from the school. Times in the typewriter, the current slot on a blue row marked Now, changes on a red tag.">
         <Example title="Schedule.tsx" code={`<Schedule caption="After school today" items={[{time: '15:30', activity: 'Debate Society', place: 'Room 112', isNow: true}, …]} />`}>
           <Schedule caption="After school today" items={asa} />
         </Example>
@@ -172,7 +172,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
         </Example>
       </DocSection>
 
-      <DocSection id="c-rules" title="Rules and columns" intro="The sprocket rule is the signature; Columns is the broadsheet grid with hairline column rules.">
+      <DocSection id="c-rules" title="Rules and columns" intro="The sprocket rule divides a page once, under the masthead. Columns is the broadsheet grid with hairline column rules.">
         <Example
           title="SprocketRule.tsx, Columns.tsx"
           code={`<SprocketRule variant="strip" />
@@ -188,7 +188,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
           title="Masthead.tsx, Logo.tsx"
           isCentered
           code={`<Masthead mode={mode} onModeChange={setMode} sections={sections} current="front"
-  onNavigate={go} edition="Design System Edition" volume="Vol. I, No. 1" motto="All the news that fits the frame." />
+  onNavigate={go} edition="Design system edition" volume="Vol. I, No. 1" motto="The news and film club of BIHZ." />
 <Logo tone="ink" height={120} />`}>
           <Logo tone="ink" height={120} alt="BIHZ Times" />
         </Example>
@@ -309,7 +309,7 @@ export function ComponentsPage(_: {onNavigate: (id: string) => void}) {
         </Example>
       </DocSection>
 
-      <DocSection id="c-empty" title="Empty state" intro="Say what is missing and offer the next step. No illustrations of sad robots.">
+      <DocSection id="c-empty" title="Empty state" intro="Say what is missing and offer the next step. No illustrations.">
         <Example title="@astryxdesign/core/EmptyState" code={`<EmptyState title="No drafts yet" description="…" actions={<Button label="Start a story" variant="primary" />} />`}>
           <EmptyState
             icon={<Icon icon={DocumentTextIcon} size="lg" />}

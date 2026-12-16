@@ -4,7 +4,7 @@ import {SprocketRule} from './SprocketRule';
 import {ScreeningRoom} from './ScreeningRoom';
 
 /**
- * FilmFrame — the stand-in image for a film until a real still exists.
+ * FilmFrame: the stand-in image for a film until a real still exists.
  *
  * It is a title card, not a fake photo: a frame of film with the title typed on it
  * and the running time in the corner. Replace it with a real still (16:9, captioned

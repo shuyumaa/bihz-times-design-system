@@ -61,7 +61,7 @@ export function LayoutPage(_: {onNavigate: (id: string) => void}) {
   return (
     <DocPage
       title="Layout"
-      deck="A broadsheet grid of twelve columns, divided by hairline rules instead of boxes. Space groups things; rules separate them."
+      deck="A broadsheet grid of twelve columns, divided by hairline rules instead of boxes. Space groups related things; rules separate stories."
       outline={[
         {id: 'grid', label: 'The broadsheet grid', level: 2},
         {id: 'spans', label: 'Common spans', level: 2},
@@ -178,8 +178,8 @@ export function LayoutPage(_: {onNavigate: (id: string) => void}) {
             </span>
             <Text type="headline-sm">Sprocket</Text>
             <Text type="body" color="secondary">
-              The signature, from the logo’s film. Once per view: under the section bar, opening the footer, framing a
-              title card.
+              Taken from the film strip in the logo. As a divider, once per page, under the masthead. Film frames carry
+              their own perforations.
             </Text>
           </VStack>
         </Grid>

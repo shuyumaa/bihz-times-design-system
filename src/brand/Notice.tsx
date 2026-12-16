@@ -4,7 +4,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
 
 /**
- * Notice — the school speaking. The one component where BIHZ blue owns a region.
+ * Notice: the school speaking. The one component where BIHZ blue owns a region.
  *
  * Use for announcements from BIHZ itself: schedule changes, deadlines, closures,
  * ASA sign-ups. Never use it for the club's own reporting; that stays black and white.
@@ -15,35 +15,38 @@ export type NoticeProps = {
   children: ReactNode;
   /** Who issued it, e.g. "From the ASA office". */
   from?: string;
-  /** "wash" for inline notices, "solid" for the one urgent notice on a page or screen. */
-  tone?: 'wash' | 'solid';
+  /**
+   * "framed" for inline notices: the page's own ground inside a full blue frame. In Screen
+   * mode it renders solid, because a thin blue line does not hold up on black.
+   * "solid" for the one urgent notice on a page or screen: a blue ground with white type.
+   */
+  tone?: 'framed' | 'solid';
 };
 
 const styles = stylex.create({
   root: {
     paddingInline: 'var(--spacing-5)',
     paddingBlock: 'var(--spacing-4)',
-    borderBlockStartWidth: '4px',
-    borderBlockStartStyle: 'solid',
-    borderBlockStartColor: 'var(--bihz-blue)',
   },
-  wash: {
-    backgroundColor: 'var(--bihz-blue-wash)',
+  // A full frame, like a boxed notice pasted into a column. No tinted ground.
+  // On the screen the frame cannot carry the blue (under 3:1 on black), so it turns solid.
+  framed: {
+    backgroundColor: 'var(--bihz-notice-ground)',
+    boxShadow: 'inset 0 0 0 2px var(--bihz-blue-solid)',
     color: 'var(--color-text-primary)',
   },
   solid: {
     backgroundColor: 'var(--bihz-blue-solid)',
-    borderBlockStartColor: 'var(--bihz-blue-solid)',
-    color: '#FFFFFF',
+    color: 'var(--bihz-on-blue)',
   },
   from: {color: 'var(--bihz-blue)', fontWeight: 600},
   fromSolid: {color: 'inherit', opacity: 0.86},
 });
 
-export function Notice({title, children, from, tone = 'wash'}: NoticeProps) {
+export function Notice({title, children, from, tone = 'framed'}: NoticeProps) {
   const solid = tone === 'solid';
   return (
-    <aside {...stylex.props(styles.root, solid ? styles.solid : styles.wash)} aria-label={title}>
+    <aside {...stylex.props(styles.root, solid ? styles.solid : styles.framed)} aria-label={title}>
       <VStack gap={2}>
         <Text as="h3" type="headline-sm" color="inherit" display="block">
           {title}

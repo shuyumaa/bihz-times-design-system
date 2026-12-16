@@ -6,7 +6,7 @@ import {Logo} from './Logo';
 import {SprocketRule} from './SprocketRule';
 
 /**
- * Masthead — the top of every BIHZ Times page: ears, nameplate, folio line, section bar.
+ * Masthead: the top of every BIHZ Times page: ears, nameplate, folio line, section bar.
  *
  * The nameplate is the logo file, never re-typeset. The folio line carries the date,
  * the edition and the volume, the three things a reader of a paper expects to find there.
@@ -152,7 +152,7 @@ export function Masthead({mode, onModeChange, sections, current, onNavigate, edi
           <time dateTime={today.toISOString().slice(0, 10)}>{date}</time>
         </Text>
         <span {...stylex.props(styles.folioCenter)}>
-          <Text type="byline">{edition}</Text>
+          <Text type="dateline">{edition}</Text>
         </span>
         <span {...stylex.props(styles.folioEnd)}>
           <Text type="dateline">{volume}</Text>

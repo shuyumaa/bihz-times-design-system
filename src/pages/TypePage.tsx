@@ -45,7 +45,7 @@ export function TypePage(_: {onNavigate: (id: string) => void}) {
   return (
     <DocPage
       title="Type"
-      deck="New York does the reading. A typewriter, the face of the logo's wordmark, keeps the time. Two families, each with one job."
+      deck="Two families. New York, Apple's serif, sets headlines and reading text. Courier Prime, a typewriter face like the logo's wordmark, sets times, dates and the TV clock."
       outline={[
         {id: 'families', label: 'Families', level: 2},
         {id: 'scale', label: 'Editorial scale', level: 2},
@@ -61,9 +61,9 @@ export function TypePage(_: {onNavigate: (id: string) => void}) {
             </span>
             <Text type="headline-sm">New York, with Source Serif 4</Text>
             <Text type="body">
-              Apple’s serif, the face the club asked for, drawn for screens in the tradition of old newspaper romans.
+              Apple’s serif, the face the club asked for.
               Apple devices render New York directly through <Text type="code">ui-serif</Text>. Everyone else gets
-              Source Serif 4, a licensed serif of the same build, served from our own files.
+              Source Serif 4, an open-source serif with similar proportions, served from our own files.
             </Text>
             <span {...stylex.props(styles.glyphs)} aria-hidden="true">
               ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 “Quotes” — & ? !

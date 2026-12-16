@@ -21,21 +21,19 @@ const pairs: [string, string, string, string][] = [
   ['Secondary on paper', ink.graphite, ink.paper, 'Paper'],
   ['Blue type on paper', ink.bihzBlue, ink.paper, 'Paper'],
   ['White on BIHZ blue', ink.paper, ink.bihzBlue, 'Paper and Screen'],
-  ['Blue type on blue wash', ink.bihzBlue, ink.bihzWash, 'Paper'],
   ['Safelight on paper', ink.safelight, ink.paper, 'Paper'],
+  ['White on safelight', ink.paper, ink.safelight, 'Paper and Screen'],
   ['Control edge on paper', '#757575', ink.paper, 'Paper'],
   ['Body on screen', ink.projector, ink.screen, 'Screen'],
   ['Secondary on screen', ink.silver, ink.screen, 'Screen'],
-  ['Blue type on screen', ink.bihzBlueOnDark, ink.screen, 'Screen'],
-  ['Blue type on dark wash', ink.bihzBlueOnDark, ink.bihzWashOnDark, 'Screen'],
-  ['Safelight on screen', ink.safelightOnDark, ink.screen, 'Screen'],
+  ['Error text on screen', ink.safelightType, ink.screen, 'Screen'],
 ];
 
 export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
   return (
     <DocPage
       title="Accessibility"
-      deck="A school paper is for the whole school. Every reader gets the story: on a phone, with a screen reader, with the motion turned off, or from across a corridor."
+      deck="Every reader should be able to get the story: on a phone, with a screen reader, with the motion turned off, or from across a corridor."
       outline={OUTLINE}>
       <DocSection id="a-standard" title="The standard" intro="WCAG 2.2, level AA, for every page and every component. The Astryx parts meet it out of the box; the BIHZ parts are checked against the same list.">
         <Facts
@@ -48,7 +46,7 @@ export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
         />
       </DocSection>
 
-      <DocSection id="a-contrast" title="Contrast" intro="Measured, not guessed. Every pair the system uses, computed from the theme’s own values.">
+      <DocSection id="a-contrast" title="Contrast" intro="Every color pair the system uses, computed with the WCAG formula from the values in the theme file.">
         <Table
           density="compact"
           data={pairs.map(([pair, fg, bg, mode]) => ({pair, fg, bg, mode}))}
@@ -85,14 +83,14 @@ export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
         />
       </DocSection>
 
-      <DocSection id="a-motion" title="Motion" intro="The system barely moves, and when a reader asks for less, it stops.">
+      <DocSection id="a-motion" title="Motion" intro="Only the ticker moves on its own. When a reader asks for less motion, it stops.">
         <DoDontPair>
           <DoDont kind="do" note="Let prefers-reduced-motion stop the ticker and show the headlines as a static line." />
           <DoDont kind="dont" note="Autoplay video with sound, or animate anything that flashes more than three times a second." />
         </DoDontPair>
       </DocSection>
 
-      <DocSection id="a-media" title="Photos and films" intro="Pictures and films carry the story for many readers. Describe them for the rest.">
+      <DocSection id="a-media" title="Photos and films" intro="Describe every photo and film for readers who cannot see or hear it.">
         <Facts
           rows={[
             ['Alt text', 'What the photo shows that the caption doesn’t: “Students stand along the back wall of the full reading room.” Decorative images get an empty alt.'],
@@ -107,15 +105,15 @@ export function AccessibilityPage(_: {onNavigate: (id: string) => void}) {
       <DocSection id="a-tv" title="BIHZ TV" intro="A wall screen has no keyboard and no screen reader, so it has its own rules.">
         <Facts
           rows={[
-            ['Distance', 'Nothing smaller than 28 px at 1080p. Contrast 7:1 or better, because hallway light washes screens out.'],
-            ['Time', 'A slide holds 12 seconds, long enough to read 30 words twice.'],
+            ['Distance', 'Nothing smaller than 28 px at 1080p. Contrast 7:1 or better, because hallway light reduces contrast on a wall screen.'],
+            ['Time', 'A slide holds 12 seconds. Anything that needs longer to read goes on the website.'],
             ['Sound', 'The channel is silent. Films that need sound play in the Media Lab, not the corridor.'],
             ['Duplication', 'Everything on the channel is also on the website, where it can be read at any pace.'],
           ]}
         />
       </DocSection>
 
-      <DocSection id="a-checklist" title="Before you publish" intro="Run through this for every story and every new page. It takes two minutes.">
+      <DocSection id="a-checklist" title="Before you publish" intro="Run through this for every story and every new page.">
         <Table
           density="compact"
           data={[

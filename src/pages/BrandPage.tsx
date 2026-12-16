@@ -55,7 +55,7 @@ export function BrandPage(_: {onNavigate: (id: string) => void}) {
   return (
     <DocPage
       title="Brand"
-      deck="The logo is the club's most valuable asset. It never changes shape or color; only its ground does."
+      deck="How to use the logo, which grounds it may sit on, and how to write the name. The art never changes shape or color; only its ground does."
       outline={[
         {id: 'mark', label: 'The mark', level: 2},
         {id: 'voices', label: 'Two voices', level: 2},
@@ -107,7 +107,7 @@ export function BrandPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="voices"
         title="Two voices, one paper"
-        intro="BIHZ is the school; its color is blue. Times is the club's journalism; it is black and white, like the logo. Color tells a reader who is speaking before they read a word.">
+        intro="BIHZ is the school; its color is blue. Times is the club's journalism; it is black and white, like the logo. Readers can tell from the color alone whether the club or the school is speaking.">
         <Table
           data={VOICES}
           density="spacious"
@@ -172,7 +172,7 @@ export function BrandPage(_: {onNavigate: (id: string) => void}) {
         <Prose>
           <Text as="p" type="body" color="secondary">
             Also never: recolor the art, redraw the wordmark in a font, separate the unicorn from the film strip, or
-            animate the mark except for the approved channel sting.
+            animate the mark.
           </Text>
         </Prose>
       </DocSection>

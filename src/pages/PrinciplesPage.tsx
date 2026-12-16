@@ -8,7 +8,7 @@ const PRINCIPLES = [
   {
     id: 'one-masthead',
     title: 'One masthead, two crafts',
-    body: 'News and film share every token. A review of a club film and the film itself should look like they came from the same building.',
+    body: 'News and film share every token. A review of a club film and the page the film plays on use the same type, rules and grid.',
     practice: [
       'Film pages use the same headline, deck and byline as news stories.',
       'Video plays in the Screening Room; everything around it stays on paper.',
@@ -22,7 +22,7 @@ const PRINCIPLES = [
     practice: [
       'Reach for a bigger or bolder headline before reaching for a color.',
       'BIHZ blue appears only when the school speaks. Safelight red appears only for live, breaking or broken.',
-      'The sprocket rule appears once per view.',
+      'The sprocket rule divides a page once, under the masthead.',
     ],
   },
   {
@@ -48,7 +48,7 @@ const PRINCIPLES = [
   {
     id: 'truth-in-print',
     title: 'Truth in print',
-    body: 'A paper is trusted for what it does not make up. Design follows the same rule.',
+    body: 'Pages show only what is true: real photos, real credits, real numbers. Anything made up for a mock-up says so.',
     practice: [
       'Every photo and still has a caption and a credit.',
       'Sample content is labeled as sample. Placeholder stills are title cards, never fake photos.',
@@ -66,7 +66,7 @@ const REFUSALS = [
   {pattern: 'Emoji or clip-art as icons', instead: 'Heroicons outline, with a text label, only when the icon helps.'},
   {pattern: 'Big stat with a tiny label (“3x faster!”)', instead: 'A sentence that states the fact and its source.'},
   {pattern: 'Stock photos of “students”', instead: 'Our own photos with permission, or a title card.'},
-  {pattern: 'Fade-up animation on every section', instead: 'Still pages. Motion only for the ticker and the reel advance.'},
+  {pattern: 'Fade-up animation on every section', instead: 'Still pages. On the web, motion only answers a click or a key. The TV moves its ticker and changes slides.'},
   {pattern: 'A brand-blue accent on everything', instead: 'Blue reserved for the school’s own voice.'},
 ];
 

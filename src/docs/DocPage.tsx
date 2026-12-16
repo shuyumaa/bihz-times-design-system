@@ -6,7 +6,7 @@ import {Outline, type OutlineItem} from '@astryxdesign/core/Outline';
 import {Divider} from '@astryxdesign/core/Divider';
 
 /**
- * DocPage — a section front for one part of the system.
+ * DocPage: a section front for one part of the system.
  * A headline and deck open the page; an outline rail keeps the reader oriented on wide screens.
  */
 export type DocPageProps = {

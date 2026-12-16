@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 
 /**
- * Columns and Column — the broadsheet grid.
+ * Columns and Column: the broadsheet grid.
  *
  * A 12-column grid with hairline column rules between stories, as in a printed paper.
  * Give each Column a span (out of 12). Every Column after the first gets a rule on its

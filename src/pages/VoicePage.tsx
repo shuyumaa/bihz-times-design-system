@@ -18,13 +18,13 @@ export function VoicePage(_: {onNavigate: (id: string) => void}) {
       title="Voice"
       deck="How BIHZ Times writes: headlines, house style, film credits and the words on buttons. A reader should not be able to tell which member wrote the copy."
       outline={OUTLINE}>
-      <DocSection id="v-voice" title="How we sound" intro="A good school paper sounds like the smartest student in the room explaining something to a friend: exact, unhurried, a little dry.">
+      <DocSection id="v-voice" title="How we sound" intro="Write the way a student explains something to a friend who missed it: exact, unhurried, a little dry.">
         <Facts
           rows={[
             ['Plain', 'Short words, active verbs. “The club moved the screening”, not “the screening has been relocated by the club”.'],
             ['Exact', 'Names, rooms, times and numbers, checked twice. If it can’t be checked, it doesn’t run.'],
             ['Fair', 'Every person a story criticises gets a chance to answer, and the story says if they declined.'],
-            ['Dry', 'Wit lives in the choice of detail, not in puns. One pun per edition, and the editor picks it.'],
+            ['Dry', 'Humor comes from the detail you choose, not from puns. One pun per edition, and the editor picks it.'],
           ]}
         />
       </DocSection>
@@ -100,7 +100,7 @@ export function VoicePage(_: {onNavigate: (id: string) => void}) {
         />
       </DocSection>
 
-      <DocSection id="v-words" title="Word list" intro="Words we settle once so nobody argues about them again.">
+      <DocSection id="v-words" title="Word list" intro="Settled spellings and terms.">
         <Table
           density="compact"
           data={[

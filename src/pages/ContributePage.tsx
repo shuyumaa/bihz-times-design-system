@@ -87,6 +87,15 @@ export function ContributePage(_: {onNavigate: (id: string) => void}) {
       <DocSection id="k-log" title="Changelog" intro="Newest first. Every change to the theme or a brand component gets a line.">
         <Prose>
           <Text as="h3" type="headline-sm" display="block">
+            1.1, Dec. 16, 2026
+          </Text>
+          <Text as="p" type="article">
+            One blue and one red. The pale blue wash, the light blue for dark mode and the stock status greens and ambers are gone. On the screen, color is only a ground with white type: the Now row is solid blue, schedule changes sit on a red tag, and framed notices turn solid in Screen mode. Safelight darkened to #AD111D so white type on it clears 7:1. Code samples are set in ink and blue.
+          </Text>
+          <Text as="p" type="article">
+            BIHZ TV gains a breaking state, a standby state and an empty-schedule rail, with a gallery of stills and a broadcast-day table. New ScaledCanvas and Posters components draw the A3 screening poster, the A4 notice poster, the social post and the social story at their real sizes. Copy across the guide rewritten to state facts.
+          </Text>
+          <Text as="h3" type="headline-sm" display="block">
             1.0, Dec. 14, 2026
           </Text>
           <Text as="p" type="article">
