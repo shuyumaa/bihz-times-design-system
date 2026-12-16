@@ -1,7 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
-import {SprocketRule} from '../brand/SprocketRule';
 import type {Section} from '../brand/Masthead';
 
 const styles = stylex.create({
@@ -11,6 +10,12 @@ const styles = stylex.create({
     marginInline: 'auto',
     paddingInline: {default: 'var(--spacing-8)', '@media (max-width: 760px)': 'var(--spacing-4)'},
     paddingBlock: 'var(--spacing-8)',
+  },
+  rule: {
+    borderBlockStartWidth: '5px',
+    borderBlockStartStyle: 'double',
+    borderBlockStartColor: 'var(--color-text-primary)',
+    marginBlockEnd: 'var(--spacing-6)',
   },
   grid: {
     display: 'grid',
@@ -37,7 +42,7 @@ const styles = stylex.create({
 export function SiteFooter({sections, onNavigate}: {sections: Section[]; onNavigate: (id: string) => void}) {
   return (
     <footer {...stylex.props(styles.root)}>
-      <SprocketRule variant="strip" />
+      <VStack xstyle={styles.rule} aria-hidden="true" />
       <VStack xstyle={styles.grid}>
         <VStack gap={2}>
           <Text type="headline-sm">BIHZ Times Design System</Text>

@@ -26,7 +26,6 @@ import {FilmFrame} from '../brand/FilmFrame';
 import {Notice} from '../brand/Notice';
 import {Schedule} from '../brand/Schedule';
 import {Columns, Column} from '../brand/Columns';
-import {SprocketRule} from '../brand/SprocketRule';
 import {stories, films, asa, SAMPLE_NOTE} from '../content/samples';
 
 const OUTLINE = [
@@ -382,7 +381,6 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
           ]}
         />
         <Prose>
-          <SprocketRule variant="perforation" />
           <Text as="p" type="article">
             When in doubt, print the page from this site. The print styles drop the section bar and the mode switch, keep the masthead, and set the article at 10.5 point. For the screen on the wall, see{' '}
             <Link href="#/tv">BIHZ TV</Link>.

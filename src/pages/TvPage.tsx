@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
 import {Button} from '@astryxdesign/core/Button';
@@ -31,6 +31,7 @@ const outline = [
 
 export function TvPage(_: {onNavigate: (id: string) => void}) {
   const [isFull, setFull] = useState(false);
+  const exit = useCallback(() => setFull(false), []);
   return (
     <DocPage
       title="BIHZ TV"
@@ -40,15 +41,11 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
         id="channel"
         title="The channel"
         intro="Drawn at 1920 by 1080 and scaled to fit, so this preview is the wall screen. The frame is BIHZ blue because the screen belongs to the school; what plays inside it is the Times, in black and white.">
-        <TvChannel slides={slides} schedule={asa} headlines={tickerItems} isFullscreen={isFull} />
-        {isFull ? (
-          <Button label="Leave full screen" variant="primary" onClick={() => setFull(false)} />
-        ) : (
-          <VStack gap={2} hAlign="start">
-            <Button label="Open full screen" variant="secondary" onClick={() => setFull(true)} />
-            <Text type="caption">{SAMPLE_NOTE}</Text>
-          </VStack>
-        )}
+        <TvChannel slides={slides} schedule={asa} headlines={tickerItems} isFullscreen={isFull} onExit={exit} />
+        <VStack gap={2} hAlign="start">
+          <Button label="Open full screen" variant="secondary" onClick={() => setFull(true)} />
+          <Text type="caption">Esc leaves full screen. {SAMPLE_NOTE}</Text>
+        </VStack>
       </DocSection>
 
       <DocSection id="anatomy" title="Anatomy" intro="Four regions, fixed. Members change what is in them, never where they sit.">
@@ -58,6 +55,7 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
             ['Stage', 'Left, about two thirds. One slide at a time: a film title card, a story, or a school notice. The page counter sits beneath it so a passer-by knows more is coming.'],
             ['Schedule rail', 'Right, 600 px. After-school activities for today, in time order. The current one is washed blue and marked Now; a room change reads in safelight red.'],
             ['Ticker', 'Bottom, 96 px. Headlines crawl right to left behind a blue label. The crawl is the only thing on the screen that moves on its own.'],
+            ['Controls', 'On the web, one Pause control below the picture stops both the slides and the ticker. On the wall there are no controls; Esc or the hidden exit button leaves full screen.'],
           ]}
         />
       </DocSection>
