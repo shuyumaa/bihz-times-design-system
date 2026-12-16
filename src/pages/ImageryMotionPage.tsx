@@ -20,8 +20,8 @@ import {Caption} from '../brand/Caption';
 const MOTION = [
   {token: '--duration-fast', use: 'Hover and press feedback on controls'},
   {token: '--duration-medium', use: 'Menus, popovers and dialogs opening'},
-  {token: 'steps(1) at 120 ms', use: 'Reel advance: a film list moves one frame at a time, like a projector gate'},
   {token: '60 s linear loop', use: 'The TV ticker. Pauses on hover, focus and the Pause button'},
+  {token: 'Cut', use: 'TV slide changes. One slide replaces the next, with no fade or slide-in'},
   {token: 'none', use: 'Page loads, section entrances, scrolling. Pages arrive still.'},
 ];
 
@@ -29,7 +29,7 @@ export function ImageryMotionPage(_: {onNavigate: (id: string) => void}) {
   return (
     <DocPage
       title="Imagery & Motion"
-      deck="Our own photos, our own stills, a small set of line icons, and almost no movement. The work is the picture."
+      deck="Photos the club took, stills from the club's films, a small set of line icons, and very little movement."
       outline={[
         {id: 'photos', label: 'Photography', level: 2},
         {id: 'stills', label: 'Film stills and title cards', level: 2},
@@ -39,7 +39,7 @@ export function ImageryMotionPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="photos"
         title="Photography"
-        intro="Real people at BIHZ, photographed by members, with permission. A photo earns its place by showing something the words cannot.">
+        intro="Real people at BIHZ, photographed by members, with permission. Use a photo when it shows something the words do not.">
         <Facts
           rows={[
             ['Subjects', 'Students and staff doing the thing the story is about. Ask before photographing anyone, and follow the school’s photo consent list.'],
@@ -54,7 +54,7 @@ export function ImageryMotionPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="stills"
         title="Film stills and title cards"
-        intro="Every film gets a 16:9 still taken from the film itself. Until one exists, use a title card: the frame, the title and the runtime. A title card is honest about being a placeholder.">
+        intro="Every film gets a 16:9 still taken from the film itself. Until one exists, use a title card: the frame, the title and the runtime.">
         <Grid columns={{minWidth: 260, max: 2}} gap={6}>
           <VStack as="figure" gap={2}>
             <FilmFrame title="The Long Hallway" runtime="6:40" reel="Reel 1" />
@@ -97,7 +97,7 @@ export function ImageryMotionPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="motion"
         title="Motion"
-        intro="A paper does not move, and neither do our pages. Motion answers a person’s action, or it runs the two moving things on the channel. Under reduced motion, everything holds still.">
+        intro="On the web, motion only answers something a person did. On the TV, two things move: the ticker and the slide change. Under reduced motion, everything holds still.">
         <Table
           data={MOTION}
           columns={[
@@ -108,8 +108,8 @@ export function ImageryMotionPage(_: {onNavigate: (id: string) => void}) {
         <Facts
           rows={[
             ['Easing', 'Crisp: quick out, no bounce, no overshoot. The theme sets character "crisp".'],
-            ['Never', 'Fade-up on scroll, parallax, animated gradients, or a moving logo outside the channel sting.'],
-            ['Reduced motion', 'The ticker stops and wraps as a static list; reel advances jump; transitions drop to zero.'],
+            ['Never', 'Fade-up on scroll, parallax, animated gradients, or a moving logo.'],
+            ['Reduced motion', 'The ticker stops and wraps as a static list; transitions drop to zero.'],
           ]}
         />
       </DocSection>

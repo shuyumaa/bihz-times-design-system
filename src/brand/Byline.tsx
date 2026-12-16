@@ -2,7 +2,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {HStack} from '@astryxdesign/core/Stack';
 
 /**
- * Byline — who wrote or shot it, and when it was filed.
+ * Byline: who wrote or shot it, and when it was filed.
  * Names go in small caps. Dates follow the house style: "Dec. 14, 2026".
  * Separate the parts with space, not with dots or bars.
  */

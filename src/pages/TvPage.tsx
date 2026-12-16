@@ -3,14 +3,16 @@ import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
 import {Button} from '@astryxdesign/core/Button';
 import {Table} from '@astryxdesign/core/Table';
+import {Grid} from '@astryxdesign/core/Grid';
+import {Caption} from '../brand/Caption';
 import {DocPage, DocSection, Prose} from '../docs/DocPage';
 import {DoDont, DoDontPair, Example, Facts} from '../docs/kit';
-import {TvChannel, type TvSlide} from '../brand/TvChannel';
+import {TvChannel, type TvSlide, type TvState} from '../brand/TvChannel';
 import {asa, films, stories, tickerItems, SAMPLE_NOTE} from '../content/samples';
 
 const slides: TvSlide[] = [
   {kind: 'film', title: films[0].title, runtime: films[0].runtime, reel: films[0].reel, line: films[0].logline},
-  {kind: 'story', headline: stories.lead.headline, deck: stories.second.deck, credit: 'By the News Desk'},
+  {kind: 'story', headline: stories.lead.headline, deck: 'Forty chairs, a borrowed projector and a bedsheet screen.', credit: 'By the News Desk'},
   {
     kind: 'notice',
     title: 'Exam week: library open until 6 p.m.',
@@ -20,8 +22,47 @@ const slides: TvSlide[] = [
   {kind: 'film', title: films[2].title, runtime: films[2].runtime, reel: films[2].reel, line: films[2].logline},
 ];
 
+// Fixed times for the still frames, so the gallery shows the hour each state belongs to.
+const at = (h: number, m: number) => new Date(2026, 11, 16, h, m);
+
+const breaking: TvState = {
+  kind: 'breaking',
+  title: 'Winter concert moves to the gym',
+  body: 'The auditorium heating has failed. Tonight’s concert starts at the same time in the gym. Enter by the north doors.',
+  from: 'From the principal’s office',
+  until: '19:30',
+};
+
+const standby: TvState = {
+  kind: 'standby',
+  backAt: '07:30',
+  firstUp: (
+    <>
+      First up tomorrow: the morning notices, then <i>The Long Hallway</i> at 07:45.
+    </>
+  ),
+};
+
+const LOOP = [
+  {n: '1', slide: 'The Long Hallway', kind: 'Film', why: 'A screening today, so the film leads.'},
+  {n: '2', slide: 'Film club turns the library into a screening room', kind: 'Story', why: 'The lead story from the front page.'},
+  {n: '3', slide: 'Exam week: library open until 6 p.m.', kind: 'Notice', why: 'The school speaking. Never two notices in a row.'},
+  {n: '4', slide: 'Night Bus', kind: 'Film', why: 'This week’s other screening.'},
+];
+
+const DAY = [
+  {time: '07:00–07:30', state: 'Standby', what: 'Logo, clock and “Back at 07:30.” Nothing moves.'},
+  {time: '07:30–08:10', state: 'Programme', what: 'Morning notices lead the loop; the rail shows today’s activities.'},
+  {time: '08:10–15:20', state: 'Programme', what: 'The normal loop. The ticker carries the day’s headlines.'},
+  {time: '15:20–17:00', state: 'Programme', what: 'After-school hours. The current activity sits on the blue Now row.'},
+  {time: 'Any time', state: 'Breaking', what: 'Only for school news that changes where people go in the next hour.'},
+  {time: '17:00–07:00', state: 'Standby', what: 'Overnight. Switch the display off if the school allows it.'},
+];
+
 const outline = [
   {id: 'channel', label: 'The channel'},
+  {id: 'states', label: 'Screen states'},
+  {id: 'day', label: 'The broadcast day'},
   {id: 'anatomy', label: 'Anatomy'},
   {id: 'distance', label: 'Reading at a distance'},
   {id: 'rotation', label: 'Rotation'},
@@ -48,12 +89,71 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
         </VStack>
       </DocSection>
 
+      <DocSection
+        id="states"
+        title="Screen states"
+        intro="The channel shows one of three states. Each frame below is a still of the real component at the hour it belongs to.">
+        <Grid columns={{minWidth: 340, max: 2}} gap={6}>
+          <VStack as="figure" gap={2}>
+            <TvChannel slides={slides} schedule={asa} headlines={tickerItems} isStill at={at(15, 42)} startAt={2} />
+            <Caption>Programme, 15:42. A school notice on the stage, on a blue ground. Debate Society is on now; Robotics has moved rooms.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2}>
+            <TvChannel slides={slides} schedule={asa} headlines={tickerItems} state={breaking} isStill at={at(16, 5)} />
+            <Caption>Breaking, 16:05. Safelight takes the stage and the rail until the time shown; the ticker label reads Live.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2}>
+            <TvChannel slides={slides} schedule={[]} headlines={tickerItems} isStill at={at(9, 10)} startAt={1} />
+            <Caption>Programme with no activities, 09:10. The rail says so plainly and points to the week’s timetable.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2}>
+            <TvChannel slides={slides} schedule={asa} headlines={tickerItems} state={standby} isStill at={at(6, 48)} />
+            <Caption>Standby, 06:48. Logo, clock and when the channel returns. No band, no ticker, nothing moving.</Caption>
+          </VStack>
+        </Grid>
+        <Facts
+          rows={[
+            ['Programme', 'The loop of slides, the schedule rail and the ticker. The channel spends most of the day here.'],
+            ['Breaking', 'Red ground, white type, one message: what changed, who says so, and until when. The duty editor starts it and ends it; it never runs for more than one event.'],
+            ['Standby', 'Outside school hours. Black, with the logo and a clock that turns over each minute, so the screen still says it is working.'],
+          ]}
+        />
+      </DocSection>
+
+      <DocSection
+        id="day"
+        title="The broadcast day"
+        intro="When each state runs, and what one loop of the programme contains.">
+        <Table
+          density="compact"
+          data={DAY}
+          columns={[
+            {key: 'time', header: 'Time', renderCell: r => <Text type="timecode">{r.time}</Text>},
+            {key: 'state', header: 'State'},
+            {key: 'what', header: 'What shows'},
+          ]}
+        />
+        <Table
+          density="compact"
+          data={LOOP}
+          columns={[
+            {key: 'n', header: 'Slide', renderCell: r => <Text type="timecode">{r.n}</Text>},
+            {key: 'slide', header: 'Content'},
+            {key: 'kind', header: 'Kind'},
+            {key: 'why', header: 'Why it sits there'},
+          ]}
+        />
+        <Text type="supporting" color="secondary">
+          Four slides at 12 seconds each make a 48-second loop. {SAMPLE_NOTE}
+        </Text>
+      </DocSection>
+
       <DocSection id="anatomy" title="Anatomy" intro="Four regions, fixed. Members change what is in them, never where they sit.">
         <Facts
           rows={[
             ['Top band', 'BIHZ blue, 120 px. Logo in paper tone, the channel name, the date in words and the time in 24-hour figures. Nothing else lives here.'],
             ['Stage', 'Left, about two thirds. One slide at a time: a film title card, a story, or a school notice. The page counter sits beneath it so a passer-by knows more is coming.'],
-            ['Schedule rail', 'Right, 600 px. After-school activities for today, in time order. The current one is washed blue and marked Now; a room change reads in safelight red.'],
+            ['Schedule rail', 'Right, 600 px. After-school activities for today, in time order. The current one sits on a solid blue row marked Now; a room change sits on a red tag.'],
             ['Ticker', 'Bottom, 96 px. Headlines crawl right to left behind a blue label. The crawl is the only thing on the screen that moves on its own.'],
             ['Controls', 'On the web, one Pause control below the picture stops both the slides and the ticker. On the wall there are no controls; Esc or the hidden exit button leaves full screen.'],
           ]}
@@ -67,12 +167,12 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
         <Table
           density="compact"
           data={[
-            {rule: 'Smallest type', value: '28 px at 1080p', why: 'About the size of body text held at arm’s length, seen from four metres.'},
+            {rule: 'Smallest type', value: '28 px at 1080p', why: 'Set for a screen read from the far side of a corridor. Test it from there before a slide goes up.'},
             {rule: 'Headlines', value: '56–76 px, bold serif', why: 'Two lines at most. Balance the break.'},
             {rule: 'Safe margin', value: '96 px each side, 5%', why: 'Some panels crop their edges. Nothing important goes outside it.'},
-            {rule: 'Words per slide', value: '30 at most', why: 'Someone walking past reads for about eight seconds.'},
-            {rule: 'Contrast', value: '7:1 or better', why: 'Hallway glare halves effective contrast. Pure black on white clears it.'},
-            {rule: 'Motion', value: 'Ticker only', why: 'Slides cut; they do not slide, fade in or zoom.'},
+            {rule: 'Words per slide', value: '30 at most', why: 'People read the screen while walking past. Fewer words let them finish a slide.'},
+            {rule: 'Contrast', value: '7:1 or better', why: 'Hallway light and glare reduce contrast on a wall screen. Every pair on the channel is 7:1 or better.'},
+            {rule: 'Motion', value: 'Ticker only', why: 'Slides cut; they do not slide, fade in or zoom. Standby does not move at all.'},
           ]}
           columns={[
             {key: 'rule', header: 'Rule'},
@@ -88,7 +188,7 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
             Order the loop the way a front page is ordered: the film first if there is a screening today, then the lead story, then notices. Never run two notices back to back; the stage would read as a bulletin board. The ticker carries everything that did not earn a slide.
           </Text>
           <Text as="p" type="article">
-            Breaking school news, such as a closure or a room change for an event that is about to start, replaces the stage until it is over, and the ticker label turns to Live with a safelight dot. It is the only time red appears on the screen in a large area.
+            Breaking school news, such as a closure or a room change for an event that is about to start, replaces the stage and the rail until it is over, and the ticker label turns to Live. It is the only time red covers a large area of the screen.
           </Text>
         </Prose>
       </DocSection>
@@ -119,10 +219,11 @@ export function TvPage(_: {onNavigate: (id: string) => void}) {
   schedule={todayAsa}    // the after-school timetable
   headlines={headlines}  // ticker copy
   hold={12}              // seconds per slide
+  state={{kind: 'programme'}} // or breaking, or standby
   isFullscreen
 />`}>
           <Text type="body">
-            Open the page, press Open full screen, then the browser’s own full-screen key. Set the computer never to sleep. Update the schedule by noon each day; the club’s duty editor owns it.
+            Open the page and press Open full screen; the channel fills the display and Esc leaves it. Set the computer never to sleep. Update the schedule by noon each day; the club’s duty editor owns it.
           </Text>
         </Example>
       </DocSection>

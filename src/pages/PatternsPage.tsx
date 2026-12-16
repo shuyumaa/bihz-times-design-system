@@ -26,6 +26,7 @@ import {FilmFrame} from '../brand/FilmFrame';
 import {Notice} from '../brand/Notice';
 import {Schedule} from '../brand/Schedule';
 import {Columns, Column} from '../brand/Columns';
+import {ScreeningPoster, NoticePoster, SocialPost, SocialStory} from '../brand/Posters';
 import {stories, films, asa, SAMPLE_NOTE} from '../content/samples';
 
 const OUTLINE = [
@@ -301,7 +302,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="p-corrections"
         title="Corrections"
-        intro="A newspaper that fixes its mistakes in the open is one people trust. Corrections go at the end of the story, dated, and say what was wrong.">
+        intro="Corrections go at the end of the story, dated, and say what was wrong.">
         <Example title="Correction note">
           <VStack gap={2} maxWidth="var(--bihz-measure)" xstyle={styles.correction}>
             <Text type="body">
@@ -318,7 +319,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="p-states"
         title="Empty and error states"
-        intro="Say what happened and what to do next, in the paper’s voice. No apologies, no illustrations, no jokes about broken robots.">
+        intro="Say what happened and what to do next, in the paper’s voice. No apologies, no illustrations, no jokes.">
         <Grid columns={{minWidth: 280, max: 2}} gap={5}>
           <Example title="No search results">
             <EmptyState
@@ -332,7 +333,7 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
             <EmptyState
               icon={<Icon icon={FilmIcon} size="lg" />}
               title="No films this term"
-              description="The film desk premieres one every few weeks. Pitch the first."
+              description="Films appear here after their premiere. Pitch one to the film desk."
               actions={<Button label="Pitch a film" variant="primary" />}
             />
           </Example>
@@ -364,14 +365,57 @@ export function PatternsPage(_: {onNavigate: (id: string) => void}) {
       <DocSection
         id="p-formats"
         title="Print and social"
-        intro="The same system, off the screen. Posters for corridors and stories for the club’s social account follow the paper, not a new look.">
+        intro="The same system, off the screen. Each piece below is drawn at its real size and scaled to fit; the components are in src/brand/Posters.tsx.">
+        <Grid columns={{minWidth: 220, max: 4}} gap={6}>
+          <VStack as="figure" gap={2} xstyle={styles.figure}>
+            <ScreeningPoster
+              title={films[0].title}
+              runtime={films[0].runtime}
+              reel={films[0].reel}
+              when={'Friday, Dec.\u00a018, 3:30\u00a0p.m.'}
+              where="Library reading room"
+              line={films[0].logline}
+              entry="Free. Forty seats, first come."
+            />
+            <Caption>Screening poster, A3. Black and white: the film is the club’s work.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2} xstyle={styles.figure}>
+            <NoticePoster
+              title="Robotics moves to Room 204"
+              body="The workshop is closed for a safety check. Build sessions meet in Room 204 until it reopens."
+              facts={[
+                ['When', 'Mon–Thu, 15:40'],
+                ['Where', 'Room 204'],
+                ['Until', 'Further notice'],
+              ]}
+              from="From the ASA office"
+              posted="Dec. 14, 2026"
+            />
+            <Caption>Notice poster, A4. Solid BIHZ blue: the school speaking, so no club logo.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2} xstyle={styles.figure}>
+            <SocialPost headline={stories.second.headline} deck={stories.second.deck} credit="By the Features Desk" />
+            <Caption>Social post, 1080 × 1350. The nameplate and its double rule, then one story.</Caption>
+          </VStack>
+          <VStack as="figure" gap={2} xstyle={styles.figure}>
+            <SocialStory
+              title={films[0].title}
+              runtime={films[0].runtime}
+              reel={films[0].reel}
+              when="Friday, 3:30 p.m."
+              where="Library reading room"
+              line={films[0].logline}
+            />
+            <Caption>Social story, 1080 × 1920. The keyline marks where the link sticker goes.</Caption>
+          </VStack>
+        </Grid>
         <Table
           density="compact"
           data={[
-            {format: 'Screening poster', size: 'A3 portrait', rules: 'Title card at the top, typewriter title, sprocket strip top and bottom. Date and room in serif, large. Logo bottom right.'},
-            {format: 'Notice poster', size: 'A4 portrait', rules: 'Solid BIHZ blue, white serif. It is the school speaking.'},
-            {format: 'Social post', size: '1080 × 1350', rules: 'Headline in serif on white, desk credit, logo in the corner. No stickers, no gradient.'},
-            {format: 'Social story', size: '1080 × 1920', rules: 'Film title card filling the frame; the link sticker sits in the bottom sprocket strip.'},
+            {format: 'Screening poster', size: 'A3 portrait', rules: 'Sprocket strip top and bottom, the title card, “A BIHZ Times film,” then day, time and room in large serif. Logo bottom right.'},
+            {format: 'Notice poster', size: 'A4 portrait', rules: 'Solid BIHZ blue, white serif. Headline, one sentence, then When and Where in the typewriter. Credit last.'},
+            {format: 'Social post', size: '1080 × 1350', rules: 'White. Logo and double rule at the top, headline, deck, desk credit. No stickers, no gradient, no photo filters.'},
+            {format: 'Social story', size: '1080 × 1920', rules: 'The Screening Room. Logo, title card, day and room. Keep the bottom 300 px clear for the link sticker.'},
             {format: 'Print edition', size: 'A4, two columns', rules: 'Masthead from the site, 10.5 pt serif body, column rule between.'},
           ]}
           columns={[

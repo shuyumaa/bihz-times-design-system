@@ -5,7 +5,7 @@ import {VStack} from '@astryxdesign/core/Stack';
 import {Byline, type BylineProps} from './Byline';
 
 /**
- * Story — one item on a front or section page.
+ * Story: one item on a front or section page.
  *
  * - "lead": the day's top story. One per page. Headline-xl, deck, byline, media.
  * - "standard": a regular story. Headline, deck, byline.

@@ -2,7 +2,7 @@ import {useId} from 'react';
 import * as stylex from '@stylexjs/stylex';
 
 /**
- * SprocketRule — the BIHZ signature divider, taken from the film strip in the logo.
+ * SprocketRule: the BIHZ signature divider, taken from the film strip in the logo.
  *
  * As a divider it appears once per view: under the masthead. Film frames carry their own
  * perforations as part of the frame artwork; that is the film, not a divider.

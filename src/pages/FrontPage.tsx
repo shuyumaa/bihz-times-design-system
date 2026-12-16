@@ -58,7 +58,7 @@ const styles = stylex.create({
 });
 
 const INDEX: {id: string; title: string; line: string}[] = [
-  {id: 'brand', title: 'Brand', line: 'The logo, its three approved renderings, and the two voices.'},
+  {id: 'brand', title: 'Brand', line: 'The logo, the grounds it may sit on, and the two voices.'},
   {id: 'principles', title: 'Principles', line: 'Five rules every page and poster follows.'},
   {id: 'color', title: 'Color', line: 'Ink, paper, BIHZ blue and the safelight.'},
   {id: 'type', title: 'Type', line: 'New York for reading, a typewriter for the clock.'},
@@ -152,7 +152,7 @@ export function FrontPage({onNavigate}: {onNavigate: (id: string) => void}) {
         <Column span={4} isFirst>
           <Story
             headline="Times is black and white. BIHZ is blue."
-            deck="The club's journalism is printed in ink. When the school itself speaks, in notices, ASA times and the channel frame, it speaks in BIHZ blue. One look tells a reader who is talking."
+            deck="The club's journalism is printed in ink. When the school itself speaks, in notices, ASA times and the channel frame, it uses BIHZ blue. Readers can see whether a piece comes from the club or from the school."
             href="#/color"
             onNavigate={() => onNavigate('color')}
           />

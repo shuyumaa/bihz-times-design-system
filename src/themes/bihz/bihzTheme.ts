@@ -1,5 +1,5 @@
 /**
- * BIHZ Times — the Astryx theme for the paper and the screening room.
+ * BIHZ Times: the Astryx theme for the paper and the screening room.
  *
  * Light mode is "Newsprint": ink on white paper, for reading.
  * Dark mode is "Screening Room": white type on black, for films and the TV channel,
@@ -33,13 +33,14 @@ export const ink = {
   silver: '#B3B3B3', // secondary type on screen, 9.9:1
   projector: '#FFFFFF',
   // BIHZ: the school's blue. Confirm against the school's official value before print.
-  bihzBlue: '#1E4BA6', // 7.9:1 with white
-  bihzBlueOnDark: '#8DB0F5', // 9.0:1 on black
-  bihzWash: '#E9EEF8',
-  bihzWashOnDark: '#0F1E40',
-  // Darkroom safelight: reserved for live broadcasts, breaking news and errors.
-  safelight: '#B3121F',
-  safelightOnDark: '#FF6B5E',
+  // One blue, never tinted. On paper it can set type; on the screen it is only ever a
+  // ground with white type on it. No pale washes, no light "on dark" blues.
+  bihzBlue: '#1E4BA6', // 7.9:1 with white, 7.9:1 on paper
+  // Darkroom safelight: reserved for live broadcasts, breaking news, changes and errors.
+  // Like the blue, on the screen it is a ground. The one exception is form error text in
+  // Screen mode, which needs a red that reads on black: a true red, not coral.
+  safelight: '#AD111D', // 7.3:1 with white, so it clears the TV's 7:1 rule
+  safelightType: '#FF4D4D', // form errors on black only, 6.4:1
 } as const;
 
 const serif = 'ui-serif, "New York", "Source Serif 4", Georgia, "Times New Roman", serif';
@@ -101,23 +102,36 @@ export const bihzTheme = defineTheme({
     '--color-overlay-pressed': ['#0000001A', '#FFFFFF24'],
     '--color-shadow': ['#00000024', '#00000099'],
 
-    // BIHZ blue is the "info" role: the school speaking.
-    '--color-info': [ink.bihzBlue, ink.bihzBlueOnDark],
-    '--color-on-info': [ink.paper, ink.screen],
-    '--color-info-muted': [ink.bihzWash, ink.bihzWashOnDark],
-    '--color-text-info': [ink.bihzBlue, ink.bihzBlueOnDark],
-    '--color-on-info-muted': [ink.bihzBlue, ink.bihzBlueOnDark],
-    '--color-background-blue': [ink.bihzWash, ink.bihzWashOnDark],
-    '--color-text-blue': [ink.bihzBlue, ink.bihzBlueOnDark],
-    '--color-border-blue': [ink.bihzBlue, ink.bihzBlueOnDark],
-    '--color-icon-blue': [ink.bihzBlue, ink.bihzBlueOnDark],
+    // BIHZ blue is the "info" role: the school speaking. One value in both modes; on the
+    // screen it is a ground (white type on blue), so "info" text there is white.
+    '--color-info': [ink.bihzBlue, ink.bihzBlue],
+    '--color-on-info': [ink.paper, ink.paper],
+    '--color-info-muted': [ink.paper, ink.screen],
+    '--color-text-info': [ink.bihzBlue, ink.projector],
+    '--color-on-info-muted': [ink.bihzBlue, ink.projector],
+    '--color-background-blue': [ink.paper, ink.screen],
+    '--color-text-blue': [ink.bihzBlue, ink.projector],
+    '--color-border-blue': [ink.bihzBlue, ink.bihzBlue],
+    '--color-icon-blue': [ink.bihzBlue, ink.projector],
 
-    // Safelight: errors and "live" share the one warm hue.
-    '--color-error': [ink.safelight, ink.safelightOnDark],
+    // Safelight: errors and "live" share the one red. No pink error washes.
+    '--color-error': [ink.safelight, ink.safelightType],
     '--color-on-error': [ink.paper, ink.screen],
-    '--color-error-muted': ['#FBEAEA', '#3A0E0B'],
-    '--color-text-error': [ink.safelight, ink.safelightOnDark],
-    '--color-on-error-muted': [ink.safelight, ink.safelightOnDark],
+    '--color-error-muted': [ink.paper, ink.screen],
+    '--color-text-error': [ink.safelight, ink.safelightType],
+    '--color-on-error-muted': [ink.safelight, ink.safelightType],
+
+    // A newspaper has no traffic lights. Success and warning are set in ink, with words.
+    '--color-success': [ink.black, ink.projector],
+    '--color-on-success': [ink.paper, ink.screen],
+    '--color-success-muted': [ink.paper, ink.screen],
+    '--color-text-success': [ink.black, ink.projector],
+    '--color-on-success-muted': [ink.black, ink.projector],
+    '--color-warning': [ink.black, ink.projector],
+    '--color-on-warning': [ink.paper, ink.screen],
+    '--color-warning-muted': [ink.paper, ink.screen],
+    '--color-text-warning': [ink.black, ink.projector],
+    '--color-on-warning-muted': [ink.black, ink.projector],
 
     // Focus is a solid ink ring, offset like a printer's registration mark.
     '--focus-outline-color': 'var(--color-text-primary)',
@@ -126,16 +140,50 @@ export const bihzTheme = defineTheme({
 
     '--shadow-low': '0 1px 2px light-dark(#00000014, #00000066)',
     '--shadow-med': '0 6px 18px -6px light-dark(#00000029, #000000A6)',
+    // Field status rings follow the same palette instead of Astryx's stock red and green.
+    '--shadow-inset-error': 'inset 0 0 0 2px var(--color-error)',
+    '--shadow-inset-success': 'inset 0 0 0 2px var(--color-text-primary)',
+    '--shadow-inset-warning': 'inset 0 0 0 2px var(--color-text-primary)',
+    // Hover and selected rings: ink, not Astryx's stock interface blue.
+    '--shadow-inset-hover': 'inset 0 0 0 2px var(--color-border-emphasized)',
+    '--shadow-inset-selected': 'inset 0 0 0 2px var(--color-text-primary)',
+
+    // Code samples are set like a typescript: ink, graphite and the one blue.
+    // No rainbow editor palette on a newspaper page.
+    '--color-syntax-keyword': [ink.bihzBlue, ink.projector],
+    '--color-syntax-string': [ink.graphite, ink.silver],
+    '--color-syntax-comment': [ink.graphite, ink.silver],
+    '--color-syntax-number': [ink.black, ink.projector],
+    '--color-syntax-function': [ink.black, ink.projector],
+    '--color-syntax-type': [ink.bihzBlue, ink.projector],
+    '--color-syntax-variable': [ink.black, ink.projector],
+    '--color-syntax-operator': [ink.graphite, ink.silver],
+    '--color-syntax-constant': [ink.black, ink.projector],
+    '--color-syntax-tag': [ink.bihzBlue, ink.projector],
+    '--color-syntax-attribute': [ink.black, ink.projector],
+    '--color-syntax-property': [ink.black, ink.projector],
+    '--color-syntax-punctuation': [ink.graphite, ink.silver],
+    '--color-syntax-background': [ink.paper, ink.screen],
   },
 
   localTokens: {
-    '--bihz-safelight': `light-dark(${ink.safelight}, ${ink.safelightOnDark})`,
-    '--bihz-blue': `light-dark(${ink.bihzBlue}, ${ink.bihzBlueOnDark})`,
+    // School type: blue on paper, white on the screen (where blue is only a ground).
+    '--bihz-blue': `light-dark(${ink.bihzBlue}, ${ink.projector})`,
+    // The ground: the same blue in both modes, always with white type on it.
     '--bihz-blue-solid': ink.bihzBlue,
-    '--bihz-blue-wash': `light-dark(${ink.bihzWash}, ${ink.bihzWashOnDark})`,
+    '--bihz-on-blue': ink.paper,
+    // Safelight as a ground (live labels, change tags), with white type, in both modes.
+    '--bihz-safelight': ink.safelight,
+    '--bihz-on-safelight': ink.paper,
+    // A framed notice: paper inside a blue frame on paper. On the screen a thin blue line
+    // falls under 3:1 against black, so the notice turns solid there.
+    '--bihz-notice-ground': `light-dark(transparent, ${ink.bihzBlue})`,
     '--bihz-rule-heavy': '3px',
     '--bihz-rule-double': '5px double var(--color-text-primary)',
     '--bihz-measure': '68ch',
+    // Neutral's deprecated stock-blue fill, unused by any part; pinned to BIHZ blue so
+    // no other blue ships in the stylesheet.
+    '--astryx-theme-neutral-color-status-fill-accent': ink.bihzBlue,
   },
 
   components: {
@@ -259,11 +307,11 @@ export const bihzTheme = defineTheme({
       // New variants. "live": on air or breaking, in safelight. "school": BIHZ speaking, in blue.
       'variant:live': {
         backgroundColor: 'var(--bihz-safelight)',
-        color: 'var(--color-on-error)',
+        color: 'var(--bihz-on-safelight)',
       },
       'variant:school': {
-        backgroundColor: 'var(--bihz-blue)',
-        color: 'var(--color-on-info)',
+        backgroundColor: 'var(--bihz-blue-solid)',
+        color: 'var(--bihz-on-blue)',
       },
     },
 

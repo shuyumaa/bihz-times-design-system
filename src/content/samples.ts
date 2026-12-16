@@ -16,7 +16,7 @@ export const stories = {
   },
   second: {
     headline: 'Cafeteria line moves faster after students redraw the map',
-    deck: 'A math class timed every queue for a week. Their fix cost nothing.',
+    deck: 'A math class timed every queue for a week, then moved the drinks fridge to the end of the line.',
     byline: {credit: 'By the Features Desk', date: 'Dec. 12, 2026', dateTime: '2026-12-12'},
   },
   third: {
@@ -25,7 +25,7 @@ export const stories = {
     byline: {credit: 'By the Sports Desk', date: 'Dec. 11, 2026', dateTime: '2026-12-11'},
   },
   briefs: [
-    {headline: 'Winter concert tickets go on sale Monday', deck: 'Seats are free; a ticket keeps the count.'},
+    {headline: 'Winter concert tickets go on sale Monday', deck: 'Seats are free, but you need a ticket to get in.'},
     {headline: 'Library extends hours during exam week', deck: 'Open until 6 p.m., Monday to Thursday.'},
     {headline: 'Yearbook photos: last call is Friday', deck: 'Retakes happen in the gym foyer.'},
   ],

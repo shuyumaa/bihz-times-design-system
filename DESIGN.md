@@ -16,13 +16,8 @@ colors:
   silver: "#B3B3B3"
   projector: "#FFFFFF"
   bihz-blue: "#1E4BA6"
-  bihz-blue-on-dark: "#8DB0F5"
-  bihz-wash: "#E9EEF8"
-  bihz-wash-on-dark: "#0F1E40"
-  safelight: "#B3121F"
-  safelight-on-dark: "#FF6B5E"
-  safelight-wash: "#FBEAEA"
-  safelight-wash-on-dark: "#3A0E0B"
+  safelight: "#AD111D"
+  error-on-screen: "#FF4D4D"
 typography:
   headline-xl:
     fontFamily: "ui-serif, \"New York\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif"
@@ -85,6 +80,39 @@ typography:
     fontWeight: 700
     lineHeight: 1.3
     fontFeature: "\"tnum\""
+  nameplate:
+    fontFamily: "\"Courier Prime\", \"American Typewriter\", \"Courier New\", ui-monospace, monospace"
+    fontSize: "clamp(2.75rem, 7vw, 5.25rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+  title-card-sm:
+    fontFamily: "\"Courier Prime\", \"American Typewriter\", \"Courier New\", ui-monospace, monospace"
+    fontSize: "1rem"
+    fontWeight: 700
+  title-card-md:
+    fontFamily: "\"Courier Prime\", \"American Typewriter\", \"Courier New\", ui-monospace, monospace"
+    fontSize: "clamp(1.125rem, 2.4vw, 1.625rem)"
+    fontWeight: 700
+  title-card-lg:
+    fontFamily: "\"Courier Prime\", \"American Typewriter\", \"Courier New\", ui-monospace, monospace"
+    fontSize: "clamp(1.5rem, 4vw, 2.75rem)"
+    fontWeight: 700
+  ticker-label:
+    fontFamily: "ui-serif, \"New York\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif"
+    fontSize: "1.375rem"
+    fontWeight: 700
+  schedule-tv:
+    fontFamily: "ui-serif, \"New York\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+  specimen-serif:
+    fontFamily: "ui-serif, \"New York\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif"
+    fontSize: "clamp(4rem, 9vw, 7.5rem)"
+    fontWeight: 400
+  specimen-typewriter:
+    fontFamily: "\"Courier Prime\", \"American Typewriter\", \"Courier New\", ui-monospace, monospace"
+    fontSize: "clamp(3.5rem, 8vw, 6.5rem)"
+    fontWeight: 700
 rounded:
   none: "0px"
 spacing:
@@ -113,8 +141,8 @@ components:
     backgroundColor: "{colors.bihz-blue}"
     textColor: "{colors.paper}"
     rounded: "{rounded.none}"
-  notice-wash:
-    backgroundColor: "{colors.bihz-wash}"
+  notice-framed:
+    backgroundColor: "transparent"
     textColor: "{colors.ink-black}"
     padding: "16px 20px"
   notice-solid:
@@ -129,6 +157,15 @@ components:
   schedule-time:
     textColor: "{colors.bihz-blue}"
     typography: "{typography.timecode}"
+  schedule-now:
+    backgroundColor: "{colors.bihz-blue}"
+    textColor: "{colors.paper}"
+  schedule-change:
+    backgroundColor: "{colors.safelight}"
+    textColor: "{colors.paper}"
+  tv-breaking:
+    backgroundColor: "{colors.safelight}"
+    textColor: "{colors.paper}"
   card:
     backgroundColor: "{colors.paper}"
     rounded: "{rounded.none}"
@@ -142,7 +179,7 @@ components:
 
 BIHZ Times is a student newspaper and a film club under one masthead, and the system is built as both rooms of that one building. Paper mode is the broadsheet: true black ink on white, a serif for reading, hairline column rules, square corners, a double rule under the nameplate. Screen mode is the screening room: the logo's own black ground with white type, where films, title cards and the hallway channel always sit. The two voices that share the page are kept apart by colour: the Times (the club's journalism) is strictly black and white like the logo, and BIHZ blue appears only where the school itself speaks.
 
-Hierarchy comes from type size, weight and rules before it comes from colour. Ornament is limited to what the logo already owns: the typewriter of the wordmark and the perforations of the film strip. Pages arrive still; the only things that move on their own are the TV ticker and the reel advance.
+Hierarchy comes from type size, weight and rules before it comes from colour. Ornament is limited to what the logo already owns: the typewriter of the wordmark and the perforations of the film strip. Pages arrive still; on the web, motion only answers something a person did. On BIHZ TV the ticker crawls and slides cut.
 
 Astryx (`@astryxdesign/core` 0.7.24, extending `@astryxdesign/theme-neutral`) is the main system. Every brand decision lives in the `bihz` theme (`src/themes/bihz/bihzTheme.ts`); pages stay plain Astryx and the brand components in `src/brand/` are written in StyleX against theme tokens.
 
@@ -151,7 +188,8 @@ The build refuses: gradient text, glass panels and glowing edges; rounded cards 
 **Key Characteristics:**
 - True black (#000) and white (#FFF) for the Times; no brand accent on the paper.
 - Two modes: Paper (light, reading) and Screen (dark, #000 ground, film and TV).
-- BIHZ blue only for the school's voice; safelight red only for live, changes and errors.
+- One blue (BIHZ, the school's voice) and one red (safelight: live, changes, errors). No tints of either.
+- On the screen, colour is only ever a ground with white type.
 - Serif for every word you read; Courier Prime typewriter for timecodes, 24-hour times and title cards.
 - Radius 0 everywhere; separation by hairline rules and space, not boxes or shadows.
 - The sprocket rule divides once per view, under the masthead.
@@ -165,11 +203,12 @@ A monochrome press palette with two reserved signal colours, each owned by one s
 - **Paper** (#FFFFFF): the Paper-mode ground for body, surface, card and popover. On-accent text.
 
 ### Secondary
-- **BIHZ Blue** (#1E4BA6, 7.9:1 with white; **Blue on Dark** #8DB0F5, 9.0:1 on black): the school speaking. Mapped to Astryx's `info` role and its `blue` tokens, and to local `--bihz-blue` / `--bihz-blue-solid`. Used for notices, ASA schedule times, the `school` badge, the ticker label and the BIHZ TV frame. A stand-in until the school's official blue is confirmed; confirm before print.
-- **BIHZ Wash** (#E9EEF8; #0F1E40 on dark): the ground of an inline notice and of the schedule's current ("Now") row.
+- **BIHZ Blue** (#1E4BA6, 7.9:1 with white and on paper): the school speaking. One value, no tints. On paper it may set type (notice frames and credits, schedule times) or be a ground with white type. On the screen it is only a ground: `--bihz-blue` resolves to white there, and `--bihz-blue-solid` stays blue. Mapped to Astryx's `info` role. Used for notices, the schedule's Now row, the `school` badge, the ticker label and the BIHZ TV band. A stand-in until the school's official blue is confirmed; confirm before print.
 
 ### Tertiary
-- **Safelight** (#B3121F; **Safelight on Dark** #FF6B5E): the darkroom red. Mapped to Astryx's `error` role and local `--bihz-safelight`. Used for the `live` badge, the ticker's live dot, schedule changes ("Moved to Room 204") and form errors. **Safelight Wash** (#FBEAEA; #3A0E0B on dark) is the muted error ground.
+- **Safelight** (#AD111D, 7.3:1 with white): the darkroom red, a ground with white type in both modes. Local `--bihz-safelight`. Used for the `live` badge, the Live ticker label, the schedule change tag ("Moved to Room 204"), the BIHZ TV breaking screen and, on paper, form error text.
+- **Error on Screen** (#FF4D4D, 6.4:1 on black): form error text in Screen mode, nothing else. `--color-error` resolves to it on the dark ground.
+- Success and warning are ink: the words carry the state. Muted status grounds are the page ground; there are no pink, green or amber washes.
 
 ### Neutral
 - **Graphite** (#4D4D4D, 8.4:1 on paper): secondary text, decks, datelines, captions. **Silver** (#B3B3B3, 9.9:1 on screen) in Screen mode.
@@ -181,6 +220,8 @@ A monochrome press palette with two reserved signal colours, each owned by one s
 
 ### Named Rules
 **The Two Voices Rule.** The Times is black and white; blue means the school is speaking. If a block is the club's own reporting, it carries no blue. A school notice, ASA time or the TV frame is the only place blue owns a region.
+
+**The Ground Rule.** On the screen, blue and red are only grounds with white type. No pale washes, no lighter "on dark" blues. Code samples are set in ink, graphite and the one blue.
 
 **The Safelight Rule.** Red appears only for live, changes and errors. It is never decoration, never a highlight, never a second accent.
 
@@ -206,6 +247,9 @@ The Astryx scale runs from a 17px base on a 1.25 ratio. Pages use the editorial 
 - **Dateline** (400, 0.875rem, 1.5, secondary): dates, lengths, folio line.
 - **Caption** (italic, 0.8125rem, 1.45, secondary): what is shown, then the credit.
 - **Timecode** (Courier Prime 700, 0.875rem, 1.3, tabular figures): runtimes, reels, times.
+
+### Component sizes
+Fixed to one part each, not for general use: the type nameplate (`clamp(2.75rem, 7vw, 5.25rem)`), title-card titles in FilmFrame (1rem, `clamp(1.125rem, 2.4vw, 1.625rem)`, `clamp(1.5rem, 4vw, 2.75rem)`, 64px on TV), the ticker label (1.375rem), schedule cells on TV (1.75rem), and the two face specimens on the Type page. Sizes inside a ScaledCanvas (BIHZ TV, posters) are real pixels on that canvas.
 
 ### Named Rules
 **The Typewriter Rule.** The typewriter speaks for the machine: timecodes, 24-hour times, title cards. Everything a person reads as prose is serif.
@@ -269,26 +313,30 @@ Astryx components themed by `bihz`, plus brand components in `src/brand/`.
 
 **Caption.** Italic secondary serif: what is shown, then the credit.
 
-**Notice (signature).** The school speaking, the one place blue owns a region. 4px blue top rule, 16px by 20px padding. `wash` for inline notices (blue wash, ink text); `solid` for the one urgent notice on a page or screen (solid blue, white text). The issuer is credited after the body in byline style, never as a label above the title.
+**Notice (signature).** The school speaking, the one place blue owns a region. 16px by 20px padding. `framed` for inline notices: the page ground inside a full 2px blue frame, credit in blue (it turns solid in Screen mode, where a thin blue line falls under 3:1 on black). `solid` for the one urgent notice on a page or screen: blue ground, white type. The issuer is credited after the body in byline style, never as a label above the title.
 
-**Schedule.** A timetable with hairline row rules. The time column is typewriter 700, tabular, in BIHZ blue. The current row is washed blue and marked with the word "Now"; a change reads in italic safelight. On TV every cell grows to 1.75rem.
+**Schedule.** A timetable with hairline row rules. The time column is typewriter 700, tabular, in BIHZ blue. The current row is a solid blue ground with white type and the word "Now"; a change sits on a safelight tag with white type. On TV every cell grows to 1.75rem.
 
 **FilmFrame (signature).** A 16:9 title card, not a fake photo, always in the Screening Room: a sprocket strip top and bottom, a keylined gate, the title centred in typewriter 700 (max 22ch), reel and runtime in timecode at the corners. Replace it with a real still as soon as one exists.
 
-**Ticker.** The TV crawl. Inverted ground, a blue label (serif 700) with an optional safelight live dot, headlines in serif 600 separated by a small sprocket hole, a 60 to 70s linear loop. Pauses on hover, focus and a visible Pause button; under reduced motion it stops and wraps as a static line. Moving copy is aria-hidden with a static list for screen readers.
+**Ticker.** The TV crawl. Inverted ground, a blue label (serif 700); when live, the label turns safelight with a white dot and reads "Live"; headlines in serif 600 separated by a small sprocket hole, a 60 to 70s linear loop. Pauses on hover, focus and a visible Pause button; under reduced motion it stops and wraps as a static line. Moving copy is aria-hidden with a static list for screen readers.
 
 **ScreeningRoom.** Renders children in the dark mode of the theme whatever the page mode. Film frames, video and the TV channel always sit inside it.
 
 **Columns.** The 12-column broadsheet grid with hairline column rules (see Layout).
 
-**BIHZ TV (TvChannel).** Four fixed regions on a 1920 by 1080 canvas: the 120px blue top band (logo in paper tone, channel name, date in words, 24-hour time), a stage of one slide at a time (film, story or notice) cutting every 12 seconds, a 600px schedule rail, and the 96px ticker. Smallest type 28px, headlines 56 to 76px bold serif, 30 words per slide at most, 7:1 contrast or better. The ticker is the only motion.
+**ScaledCanvas.** Draws a fixed-size design at its real pixel size and scales it to fit. Used by BIHZ TV and the posters.
+
+**BIHZ TV (TvChannel).** Four fixed regions on a 1920 by 1080 canvas: the 120px blue top band (logo in paper tone, channel name, date in words, 24-hour time), a stage of one slide at a time (film, story or notice) cutting every 12 seconds, a 600px schedule rail, and the 96px ticker. Smallest type 28px, headlines 56 to 76px bold serif, 30 words per slide at most, 7:1 contrast or better. The ticker is the only motion. Three states: `programme`; `breaking` (a safelight ground takes the stage and rail, 104px white headline, who says so and "Until 19:30" in the typewriter; ticker label Live); `standby` (no band or ticker: the logo, a 200px typewriter clock, the date, and when the channel is back). An empty schedule rail says "No after-school activities today."
+
+**Posters (print and social).** Drawn at real size with ScaledCanvas: the A3 screening poster (paper, sprocket strips top and bottom, title card, day and room in large serif, logo bottom right), the A4 notice poster (solid blue, white serif, When and Where in the typewriter, no club logo), the 1080 by 1350 social post (paper, logo and double rule, one story) and the 1080 by 1920 social story (Screening Room, title card, space kept for the link sticker).
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** set Times content in true black (#000000) on white (#FFFFFF), or white on #000000 in Screen mode.
-- **Do** use BIHZ blue (#1E4BA6, #8DB0F5 on dark) only where the school speaks: notices, ASA times, the `school` badge, the TV band and ticker label.
-- **Do** keep safelight (#B3121F, #FF6B5E on dark) for live, changes and errors.
+- **Do** use BIHZ blue (#1E4BA6) only where the school speaks: notices, ASA times, the `school` badge, the TV band and ticker label. On the screen, only as a ground.
+- **Do** keep safelight (#AD111D) for live, changes and errors, as a ground with white type.
 - **Do** set every reading word in the serif stack (`ui-serif, "New York", "Source Serif 4"`) and timecodes, 24-hour times and title cards in Courier Prime.
 - **Do** use the editorial text roles (`headline-xl`, `headline`, `headline-sm`, `deck`, `article`, `byline`, `dateline`, `caption`, `timecode`, `section`); never raw sizes.
 - **Do** keep every corner square (radius 0).
@@ -300,6 +348,7 @@ Astryx components themed by `bihz`, plus brand components in `src/brand/`.
 
 ### Don't:
 - **Don't** add a brand-blue accent to Times content, buttons or links.
+- **Don't** add a pale blue wash, a lighter blue for dark mode, or green and amber status colours.
 - **Don't** use the sprocket rule as a divider more than once per view, between paragraphs or around cards.
 - **Don't** put an eyebrow or kicker label above a headline, or set labels in all caps.
 - **Don't** add arrows to links or buttons; name the action instead.

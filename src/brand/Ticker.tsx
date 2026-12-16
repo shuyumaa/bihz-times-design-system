@@ -2,7 +2,7 @@ import {useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 
 /**
- * Ticker — the news crawl along the bottom of the BIHZ TV channel.
+ * Ticker: the news crawl along the bottom of the BIHZ TV channel.
  *
  * Accessibility: the moving copy is aria-hidden. A static list carries the same items
  * for screen readers. The crawl pauses on hover and focus, has a visible pause button,
@@ -44,19 +44,21 @@ const styles = stylex.create({
     gap: 'var(--spacing-2)',
     paddingInline: 'var(--spacing-5)',
     backgroundColor: 'var(--bihz-blue-solid)',
-    color: '#FFFFFF',
+    color: 'var(--bihz-on-blue)',
     fontFamily: 'var(--font-family-heading)',
     fontWeight: 700,
     fontSize: '1.375rem',
     whiteSpace: 'nowrap',
   },
+  // Live: the label becomes a safelight ground, with a white recording dot beside the word.
+  labelLive: {backgroundColor: 'var(--bihz-safelight)', color: 'var(--bihz-on-safelight)'},
   liveDot: {
     width: 10,
     height: 10,
     borderRadius: '50%',
-    backgroundColor: 'var(--bihz-safelight)',
-    boxShadow: '0 0 0 2px #FFFFFF',
+    backgroundColor: 'currentColor',
   },
+  tvLiveDot: {width: 18, height: 18},
   viewport: {
     overflow: 'hidden',
     display: 'flex',
@@ -132,8 +134,8 @@ export function Ticker({label, items, duration = 60, isLive = false, size = 'pag
   const loop = [...items, ...items];
   return (
     <section {...stylex.props(styles.root, tv && styles.tvRoot)} aria-label={`${label} headlines`}>
-      <span {...stylex.props(styles.label, tv && styles.tvLabel)}>
-        {isLive ? <span {...stylex.props(styles.liveDot)} aria-hidden="true" /> : null}
+      <span {...stylex.props(styles.label, tv && styles.tvLabel, isLive && styles.labelLive)}>
+        {isLive ? <span {...stylex.props(styles.liveDot, tv && styles.tvLiveDot)} aria-hidden="true" /> : null}
         {label}
       </span>
       <span

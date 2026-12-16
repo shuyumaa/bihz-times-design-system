@@ -1,9 +1,9 @@
 import * as stylex from '@stylexjs/stylex';
 
 /**
- * Logo — the BIHZ Times mark: the typewriter wordmark and the unicorn in a film strip.
+ * Logo: the BIHZ Times mark: the typewriter wordmark and the unicorn in a film strip.
  *
- * The artwork is the club's own file. Three approved renderings:
+ * The artwork is the club's own file. Three tones; the Brand page shows the four grounds they may sit on:
  * - "ink": black art on paper (light pages, print)
  * - "paper": white art for the Screening Room, the TV and photos
  * - "original": the master file, white on its black square

@@ -90,9 +90,9 @@ export function App() {
           sections={SECTIONS}
           current={current.id}
           onNavigate={navigate}
-          edition="Design System Edition"
+          edition="Design system edition"
           volume="Vol. I, No. 1"
-          motto="All the news that fits the frame."
+          motto="The news and film club of BIHZ."
         />
         <main id="content">
           <Page onNavigate={navigate} />
