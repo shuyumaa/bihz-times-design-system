@@ -260,11 +260,11 @@ Fixed to one part each, not for general use: the type nameplate (`clamp(2.75rem,
 
 A broadsheet of twelve equal columns (`repeat(12, minmax(0, 1fr))`) inside a 1440px page, with 32px margins on desktop and 16px on phones. Columns have no gap; each column after the first carries a 1px hairline rule on its leading edge with 20px (`--spacing-5`) of padding either side. Below 900px the columns stack and each rule turns into a top rule. Common spans: 8 + 4 (lead and rail), 4 + 4 + 4, 5 + 7, 6 + 6.
 
-Breakpoints: phone to 760px (one column, ears hide, the Paper/Screen toggle moves under the nameplate, the section bar wraps); tablet 761 to 900px; laptop 901 to 1099px (12-column grid, outline rail hidden); desktop 1100px and up (outline rail shows on doc pages). BIHZ TV is a fixed 1920 by 1080 canvas scaled to fit, with 96px (5%) safe margins, a 120px blue top band, a 600px schedule rail and a 96px ticker.
+Breakpoints: phone to 760px (one column, ears hide, the Paper/Screen toggle moves under the nameplate, the section bar wraps); tablet 761 to 900px; laptop 901 to 1099px (12-column grid); desktop 1100px and up, content stops at 1440px. BIHZ TV is a fixed 1920 by 1080 canvas scaled to fit, with 96px (5%) safe margins, a 120px blue top band, a 600px schedule rail and a 96px ticker.
 
 Spacing is the Astryx 4px scale: 4px label to value, 8px headline to deck in briefs, 12px in stories, 16px paragraphs and phone margin, 20px column gutter, 24px between stories, 32px desktop margin and between page bands, 40px between sections. More space sits above a heading than below it. Lines stay between 45 and 75 characters.
 
-Print: the page prints as a newspaper page at 10.5pt with 18mm by 16mm margins; the section bar, mode switch, outline rail, footer and buttons drop away.
+Print: the page prints as a newspaper page at 10.5pt with 18mm by 16mm margins; the section bar, mode switch, footer and buttons drop away.
 
 ## Elevation & Depth
 
@@ -358,3 +358,5 @@ Astryx components themed by `bihz`, plus brand components in `src/brand/`.
 - **Don't** animate page loads, section entrances or scrolling.
 - **Don't** re-typeset the nameplate; it is the logo file.
 - **Don't** use Title Case for headlines, labels or badges; sentence case only.
+
+**Guide copy.** Doc pages show the thing first. A section intro is one short line or nothing; specs are short Facts rows or table cells, never paragraphs. No outline rail. Colour pages use large Swatch plates (name and hex set inside the colour).

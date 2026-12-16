@@ -2,21 +2,17 @@ import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
-import {Outline, type OutlineItem} from '@astryxdesign/core/Outline';
 import {Divider} from '@astryxdesign/core/Divider';
 
 /**
- * DocPage: a section front for one part of the system.
- * A headline and deck open the page; an outline rail keeps the reader oriented on wide screens.
+ * DocPage: one part of the system. A title, an optional one-line deck, then sections.
+ * The examples get the full width; the words stay short.
  */
 export type DocPageProps = {
   title: string;
-  deck: string;
-  outline?: OutlineItem[];
+  deck?: string;
   children?: ReactNode;
 };
-
-const MQ_WIDE = '@media (min-width: 1100px)';
 
 const styles = stylex.create({
   root: {
@@ -33,23 +29,7 @@ const styles = stylex.create({
     maxWidth: '44rem',
     paddingBlockEnd: 'var(--spacing-6)',
   },
-  body: {
-    display: 'grid',
-    gridTemplateColumns: {default: 'minmax(0, 1fr)', [MQ_WIDE]: 'minmax(0, 1fr) 14rem'},
-    gap: 'var(--spacing-10)',
-    paddingBlockStart: 'var(--spacing-6)',
-  },
-  main: {minWidth: 0},
-  rail: {
-    display: {default: 'none', [MQ_WIDE]: 'block'},
-    position: 'sticky',
-    top: 'var(--spacing-6)',
-    alignSelf: 'start',
-    paddingInlineStart: 'var(--spacing-4)',
-    borderInlineStartWidth: '1px',
-    borderInlineStartStyle: 'solid',
-    borderInlineStartColor: 'var(--color-border)',
-  },
+  main: {minWidth: 0, paddingBlockStart: 'var(--spacing-8)'},
 });
 
 /** Keeps running text at a reading measure (about 68 characters). */
@@ -61,31 +41,28 @@ export function Prose({children}: {children: ReactNode}) {
   );
 }
 
-export function DocPage({title, deck, outline, children}: DocPageProps) {
+export function DocPage({title, deck, children}: DocPageProps) {
   return (
     <article {...stylex.props(styles.root)}>
       <header {...stylex.props(styles.opener)}>
         <Text as="h1" type="headline-xl" display="block">
           {title}
         </Text>
-        <Text as="p" type="deck">
-          {deck}
-        </Text>
+        {deck ? (
+          <Text as="p" type="deck">
+            {deck}
+          </Text>
+        ) : null}
       </header>
       <Divider variant="strong" />
-      <VStack xstyle={styles.body}>
-        <VStack gap={10} xstyle={styles.main}>{children}</VStack>
-        {outline ? (
-          <aside {...stylex.props(styles.rail)} aria-label="On this page">
-            <Outline items={outline} label="On this page" density="compact" />
-          </aside>
-        ) : null}
+      <VStack gap={10} xstyle={styles.main}>
+        {children}
       </VStack>
     </article>
   );
 }
 
-/** One titled block of a DocPage. The id feeds the outline rail. */
+/** One titled block of a DocPage. Keep the intro to one sentence, or leave it out. */
 export function DocSection({id, title, intro, children}: {id: string; title: string; intro?: ReactNode; children?: ReactNode}) {
   return (
     <VStack as="section" gap={5} aria-labelledby={id}>
@@ -95,7 +72,7 @@ export function DocSection({id, title, intro, children}: {id: string; title: str
         </Text>
         {intro ? (
           <Prose>
-            <Text as="p" type="article" color="secondary">
+            <Text as="p" type="body" color="secondary">
               {intro}
             </Text>
           </Prose>
